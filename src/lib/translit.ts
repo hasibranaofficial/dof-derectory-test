@@ -64,7 +64,7 @@ export function tokenize(s: string): string[] {
 }
 
 /** English search words -> Bangla equivalents (designations, office types). */
-export const EN_BN: Record<string, string[]> = {
+export const EN_BN: Record<string, string[]> = {\n  baki: ["বাকী", "বাকি"],
   director: ["পরিচালক"], deputy: ["উপ"], assistant: ["সহকারী"], senior: ["সিনিয়র"], chief: ["প্রধান"],
   officer: ["কর্মকর্তা", "অফিসার"], fisheries: ["মৎস্য"], fishery: ["মৎস্য"], fish: ["মৎস্য", "মাছ"],
   district: ["জেলা"], upazila: ["উপজেলা"], upazilla: ["উপজেলা"], division: ["বিভাগ"], divisional: ["বিভাগীয়"],
