@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { farmNameBn } from "@/lib/farm-name";
 import type { Office, Officer } from "@/lib/data";
 import { categoryBySlug, getDistrictOffice, getUpazilasOfDistrict } from "@/lib/data";
 import { groupBy, OfficeUrl } from "@/components/ui";
@@ -35,8 +36,8 @@ export default async function OfficeView({ office, people }: { office: Office; p
         </nav>
 
         <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-          <h1 className="text-2xl font-bold leading-snug text-emerald-950">{office.slug === "farm-54" ? "নিমগাছী মৎস্য চাষ ইউনিট, সিরাজগঞ্জ" : office.name}</h1>
-          {office.nameEn && office.slug !== "farm-54" && <p className="text-sm text-slate-500">{office.nameEn}</p>}
+          <h1 className="text-2xl font-bold leading-snug text-emerald-950">{office.category === "farms" ? farmNameBn(office.name) : office.name}</h1>
+          {office.nameEn && office.category !== "farms" && <p className="text-sm text-slate-500">{office.nameEn}</p>}
           <div className="mt-2">
             <OfficeUrl url={office.url} className="!text-base" />
           </div>
