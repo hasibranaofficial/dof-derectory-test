@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pilot employee-profile refresh for FTI Chandpur and Sylhet Division only.
+"""[refresh-employees] Pilot employee-profile refresh for FTI Chandpur and Sylhet Division only.
 Employees are stored separately from officers. A failed source never deletes old data.
 """
 from __future__ import annotations
