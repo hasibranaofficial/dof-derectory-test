@@ -75,7 +75,7 @@ export function SearchBox() {
       {active && Array.from(normalizeText(query).trim()).length >= 3 && (
         <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
           {suggestions.length ? suggestions.map(item => (
-            <Link key={item.key} href={"/dof-derectory-test/office/" + item.slug}
+            <Link key={item.key} href={"/office/" + item.slug}
               onClick={() => setActive(false)}
               className="block border-b border-slate-100 px-4 py-3 last:border-0 hover:bg-emerald-50">
               <span className="block font-semibold text-slate-900">{item.name}</span>
