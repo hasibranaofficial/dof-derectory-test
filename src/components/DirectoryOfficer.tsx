@@ -27,6 +27,7 @@ export default function DirectoryOfficer({ p }: { p: Officer }) {
   const designationBcs = (p.designation || "").match(/(?:বিসিএস|BCS|ক্যাডার)\s*(?:ব্যাচ\s*)?[-–—:：]?\s*([০-৯\d]{1,3}\s*(?:তম|th)?)/i)?.[1] || "";
   const bcsValue = p.bcs && p.bcs !== "০" && p.bcs !== "0" && p.bcs !== "-" ? p.bcs : designationBcs;
   const allRows: [string, string, (string | undefined)?][] = [
+    ...(p.cadreId ? [["পরিচিতি নং", p.cadreId] as [string, string]] : []),
     ["মোবাইল", p.mobile || "", p.mobile ? tel(p.mobile) : undefined],
     ["ফোন", p.phone || "", p.phone ? tel(p.phone) : undefined],
     ["ইমেইল", p.email || "", p.email ? "mailto:" + p.email : undefined],
