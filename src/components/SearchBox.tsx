@@ -28,8 +28,12 @@ function matches(query: string, fields: Array<string | null | undefined>) {
       return candidates.some(value => {
         if (value.includes(a)) return true;
         const words = tokenize(value);
-        return !!sk && sk.length >= 3 && words.some(word => {
+        return !!sk && words.some(word => {
           const candidate = skeleton(word);
+          if (!candidate) return false;
+          // For short consonant skeletons (e.g. "baki" ↔ "বাকী"),
+          // require an exact whole-word match to avoid noisy false positives.
+          if (sk.length <= 2) return candidate === sk;
           return candidate.length >= 3 && (candidate.includes(sk) || sk.includes(candidate));
         });
       });
