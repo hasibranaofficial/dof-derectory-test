@@ -10,5 +10,5 @@ export default async function OfficePage({ params }: { params: Promise<{ slug: s
   const { slug } = await params;
   const data = await getOfficeBySlug(decodeURIComponent(slug));
   if (!data) notFound();
-  return <OfficeView office={data.office} people={data.people} />;
+  return <OfficeView office={data.office} people={data.people} employees={data.employees} />;
 }
