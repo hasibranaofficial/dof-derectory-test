@@ -12,7 +12,7 @@ export interface Office {
   district: string | null; division: string | null; upazila: string | null; kind: string | null; sort: number;
 }
 export interface Officer {
-  id: number; officeId: number; branch: string | null; sort: number; name: string;
+  id: number; officeId: number; branch: string | null; sort: number; name: string; cadreId?: string | null;
   designation: string; email: string | null; phone: string | null; mobile: string | null;
   room: string | null; fax: string | null; bcs: string | null; joined: string | null; photo: string | null; fallbackPhoto?: string | null;
 }
@@ -33,7 +33,7 @@ const offices: Office[] = records.map((o, i) => ({
 }));
 const officers: Officer[] = records.flatMap((o, i) => (o.officers ?? []).map((p, j) => ({
   id: officersId(i, j), officeId: i + 1, branch: p.branch ?? null, sort: j,
-  name: p.name ?? "", designation: p.designation ?? "", email: p.email ?? null,
+  name: p.name ?? "", cadreId: (p as SeedOfficer & { cadre_id?: string }).cadre_id ?? null, designation: p.designation ?? "", email: p.email ?? null,
   phone: p.phone ?? null, mobile: p.mobile ?? null, room: p.room ?? null,
   fax: p.fax ?? null, bcs: p.bcs ?? null, joined: p.joined ?? null,
   photo: localOfficerPhotoMap[o.slug]?.[`${p.name ?? ""}|||${p.designation ?? ""}`]
