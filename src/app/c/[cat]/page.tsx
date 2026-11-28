@@ -26,8 +26,9 @@ function farmNameBn(name: string) {
     .replace(/Demonestration Firm|Demonstration Firm/gi,"প্রদর্শনী খামার")
     .replace(/Shrimp/gi,"চিংড়ি").replace(/Hatchery Unit/gi,"হ্যাচারি ইউনিট")
     .replace(/District Nursery/gi,"জেলা নার্সারি");
-  for (const [en,bn] of Object.entries(FARM_PLACE_BN).sort((a,b)=>b[0].length-a[0].length)) value=value.replace(new RegExp(en.replace(/[.*+?^${}()|[\]\\]/g,"\\const divRank = (d: string | null) => {"),"gi"),bn);
-  for (const [en,bn] of Object.entries(FARM_DISTRICT_EN)) value=value.replace(new RegExp(en.replace(/[.*+?^${}()|[\]\\]/g,"\\const divRank = (d: string | null) => {"),"gi"),bn);
+  const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const [en,bn] of Object.entries(FARM_PLACE_BN).sort((a,b)=>b[0].length-a[0].length)) value=value.replace(new RegExp(escapeRegExp(en),"gi"),bn);
+  for (const [en,bn] of Object.entries(FARM_DISTRICT_EN)) value=value.replace(new RegExp(escapeRegExp(en),"gi"),bn);
   return value.replace(/,\s*,/g,", ").replace(/\s*,\s*/g," · ").replace(/\s+/g," ").trim();
 }
 
