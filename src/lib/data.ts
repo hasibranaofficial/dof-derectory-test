@@ -21,7 +21,8 @@ type SeedOffice = {
   category: string; slug: string; name: string; name_en?: string | null; url?: string | null;
   email?: string | null; phone?: string | null; address?: string | null; district?: string | null;
   division?: string | null; upazila?: string | null; kind?: string | null; sort?: number;
-  officers?: SeedOfficer[];\n  employees?: SeedOfficer[];
+  officers?: SeedOfficer[];
+  employees?: SeedOfficer[];
 };
 const records = seed as SeedOffice[];
 const offices: Office[] = records.map((o, i) => ({
