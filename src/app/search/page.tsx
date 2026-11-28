@@ -24,10 +24,10 @@ function fuzzyWordMatch(query: string, candidate: string): boolean {
   return qs.length >= 4 && cs.length >= 4 && (qs.includes(cs) || cs.includes(qs));
 }
 
-function fuzzyMatch(query: string, fields: string[]): boolean {
+function fuzzyMatch(query: string, fields: Array<string | null | undefined>): boolean {
   const queryTokens = tokenize(query);
   if (!queryTokens.length) return false;
-  const candidateTokens = fields.filter(Boolean).flatMap(value => tokenize(value));
+  const candidateTokens = fields.filter((value): value is string => typeof value === "string" && Boolean(value)).flatMap(value => tokenize(value));
   return queryTokens.every(token => {
     const alternatives = [token, ...(EN_BN[token] ?? [])];
     return alternatives.some(alt => candidateTokens.some(candidate => fuzzyWordMatch(alt, candidate)));
