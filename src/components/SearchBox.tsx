@@ -73,7 +73,7 @@ export function SearchBox() {
         {query && <button type="button" aria-label="মুছুন" onClick={() => { setQuery(""); setActive(false); }}>×</button>}
       </form>
       {active && Array.from(normalizeText(query).trim()).length >= 3 && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl">
+        <div className="search-results absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-xl border border-slate-200 shadow-xl">
           {suggestions.length ? suggestions.map(item => (
             <Link key={item.key} href={"/office/" + item.slug}
               onClick={() => setActive(false)}
