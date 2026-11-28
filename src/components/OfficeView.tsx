@@ -88,7 +88,7 @@ export default async function OfficeView({ office, people, employees = [] }: { o
           </div>
         )}
 
-        {people.length === 0 ? (
+        {people.length === 0 && employees.length === 0 ? (
           <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
             এই দপ্তরের কর্মকর্তাদের তালিকা এখনো যুক্ত করা হয়নি।{" "}
             {office.url && (
