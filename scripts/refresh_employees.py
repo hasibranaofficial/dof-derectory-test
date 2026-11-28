@@ -20,10 +20,10 @@ SOURCES = {
 }
 
 def clean(value):
-    return re.sub(r"\\s+", " ", str(value or "")).strip()
+    return re.sub(r"\s+", " ", str(value or "")).strip()
 
 def norm(value):
-    return re.sub(r"[^\\w\\u0980-\\u09ff]+", "", clean(value).lower())
+    return re.sub(r"[^\w\u0980-\u09ff]+", "", clean(value).lower())
 
 def fetch(url):
     response = requests.get(url, headers={"User-Agent": UA, "Accept": "text/html"}, timeout=TIMEOUT)
@@ -40,7 +40,7 @@ def save_photo(url):
         if not content or len(content) > 3 * 1024 * 1024:
             return ""
         mime = response.headers.get("content-type", "").lower()
-        ext = ".jpg" if "jpeg" in mime or content[:3] == b"\\xff\\xd8\\xff" else ".png" if "png" in mime or content.startswith(b"\\x89PNG") else ".webp" if "webp" in mime or (content[:4] == b"RIFF" and content[8:12] == b"WEBP") else ""
+        ext = ".jpg" if "jpeg" in mime or content[:3] == b"\xff\xd8\xff" else ".png" if "png" in mime or content.startswith(b"\x89PNG") else ".webp" if "webp" in mime or (content[:4] == b"RIFF" and content[8:12] == b"WEBP") else ""
         if not ext:
             return ""
         PHOTO_DIR.mkdir(parents=True, exist_ok=True)
@@ -62,12 +62,12 @@ def parse_page(html, page_url):
         designation = cells[2] if len(cells) > 2 else ""
         if len(name) < 4 or len(designation) < 3:
             continue
-        if not re.search(r"[\\u0980-\\u09ffA-Za-z]", name) or re.search(r"^(নাম|name)$", name, re.I):
+        if not re.search(r"[\u0980-\u09ffA-Za-z]", name) or re.search(r"^(নাম|name)$", name, re.I):
             continue
         if re.search(r"^(পদবি|designation)$", designation, re.I):
             continue
-        email_match = re.search(r"[\\w.+-]+@[\\w.-]+\\.[A-Za-z]{2,}", " ".join(cells))
-        phone_match = re.search(r"(?:\\+?৮৮০|\\+?880|0|০)[\\d০-৯ +()-]{7,}", " ".join(cells))
+        email_match = re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", " ".join(cells))
+        phone_match = re.search(r"(?:\+?৮৮০|\+?880|0|০)[\d০-৯ +()-]{7,}", " ".join(cells))
         detail = ""
         for a in row.find_all("a", href=True):
             href = urljoin(page_url, a["href"])
@@ -77,7 +77,7 @@ def parse_page(html, page_url):
         people.append({
             "name": name, "designation": designation,
             "email": email_match.group(0) if email_match else "",
-            "mobile": re.sub(r"[^\\d০-৯+()-]", "", phone_match.group(0)) if phone_match else "",
+            "mobile": re.sub(r"[^\d০-৯+()-]", "", phone_match.group(0)) if phone_match else "",
             "phone": "", "room": "", "fax": "", "bcs": "", "joined": "",
             "branch": "", "photo": "", "_profile_url": detail
         })
@@ -157,9 +157,9 @@ def main():
             # Keep all previously stored employee records when a source is unavailable.
             report["pilot_sources"][slug] = {"status": type(exc).__name__, "url": url}
     if changed:
-        DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+        DATA.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     report_path = ROOT / "data" / "employee-refresh.json"
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
