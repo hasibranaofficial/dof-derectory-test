@@ -71,7 +71,7 @@ export async function getOfficesByCategory(category: string) {
 export async function getOfficeBySlug(slug: string) {
   const office = offices.find(o => o.slug === slug);
   if (!office) return null;
-  return { office, people: officers.filter(p => p.officeId === office.id).sort((a,b) => a.sort-b.sort) };
+  return { office, people: officers.filter(p => p.officeId === office.id).sort((a,b) => a.sort-b.sort), employees: employees.filter(p => p.officeId === office.id).sort((a,b) => a.sort-b.sort) };
 }
 export async function getFarmManagers() {
   return officers.filter(p => offices[p.officeId - 1]?.category === "farms")
