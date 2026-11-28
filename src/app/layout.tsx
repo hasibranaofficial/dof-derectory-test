@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import "./globals.css";
-import { SearchBox } from "@/components/ui";
+import { SearchBox } from "@/components/SearchBox";
 import lastRefresh from "../../data/last-refresh.json";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </div>
         <div className="search-bar"><div className="site-wrap">
           <SearchBox />
-          <p className="search-hint">নাম, পদবি, জেলা, উপজেলা বা দপ্তরের নাম লিখে অনুসন্ধান করুন</p>
+          <p className="search-hint">কমপক্ষে ৩টি অক্ষর বা পরপর ৩টি সংখ্যা লিখলে কর্মকর্তার নামের সাজেশন দেখাবে</p>
         </div></div>
         {children}
         <footer className="site-footer">
