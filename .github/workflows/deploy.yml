@@ -1,5 +1,6 @@
 name: Build, refresh and deploy DFD test site
 # A fresh workflow run avoids duplicate github-pages artifacts after retries.
+# Daily schedule: 00:15 Bangladesh time (18:15 UTC); manual dispatch remains available.
 
 on:
   push:
