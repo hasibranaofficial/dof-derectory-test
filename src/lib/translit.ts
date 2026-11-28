@@ -9,15 +9,15 @@ export function normDigits(s: string): string {
 }
 
 const BN_CONS: Record<string, string> = {
-  ক: "k", খ: "k", গ: "g", ঘ: "g", ঙ: "n", চ: "c", ছ: "c", জ: "j", ঝ: "j", ঞ: "n",
+  ক: "k", খ: "k", গ: "j", ঘ: "j", ঙ: "n", চ: "c", ছ: "c", জ: "j", ঝ: "j", ঞ: "n",
   ট: "t", ঠ: "t", ড: "d", ঢ: "d", ণ: "n", ত: "t", থ: "t", দ: "d", ধ: "d", ন: "n",
   প: "p", ফ: "p", ব: "b", ভ: "b", ম: "m", য: "j", র: "r", ল: "l", শ: "s", ষ: "s",
   স: "s", হ: "", ৎ: "t", "ং": "n", "ঃ": "", "ঁ": "",
 };
 
 const LATIN: Record<string, string> = {
-  b: "b", d: "d", f: "p", g: "g", j: "j", k: "k", l: "l", m: "m", n: "n", p: "p",
-  q: "k", r: "r", s: "s", t: "t", v: "b", x: "ks", z: "j",
+  b: "b", d: "d", f: "p", g: "j", j: "j", k: "k", l: "l", m: "m", n: "n", p: "p",
+  q: "k", r: "r", s: "s", t: "t", v: "b", x: "ks", z: "j", y: "",
 };
 
 /** Normalise honorific / common prefix spellings before skeletonising. */
