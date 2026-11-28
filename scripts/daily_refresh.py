@@ -268,6 +268,9 @@ def upload_supabase_photo(local_path, remote_path, secret):
                     "apikey": secret,
                     **({"Authorization": f"Bearer {secret}"} if secret.startswith("eyJ") else {}),
                     "Content-Type": mime,
+                    # Give public portraits a useful browser/CDN TTL instead of
+                    # forcing a storage-origin revalidation on every page view.
+                    "Cache-Control": "max-age=86400",
                     "x-upsert": "true",
                 },
                 data=photo_file,
