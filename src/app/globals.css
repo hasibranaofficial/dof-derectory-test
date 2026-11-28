@@ -255,3 +255,21 @@ main.mx-auto.max-w-7xl .office-card > div:last-child { display:flex; justify-con
   .district-card { padding:12px 13px; }
   .district-upazila-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+
+/* WhatsApp shortcut beside an officer's mobile number */
+.directory-mobile-value { display:inline-flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.directory-mobile-value > a:first-child { color:var(--acc); }
+.directory-mobile-value .directory-whatsapp {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:30px; height:30px; flex:none; border-radius:50%;
+  background:#e7f8ed; color:#16a34a; text-decoration:none;
+  transition:transform .15s ease, background .15s ease;
+}
+.directory-mobile-value .directory-whatsapp svg { display:block; width:21px; height:21px; }
+.directory-mobile-value .directory-whatsapp:hover { background:#d1f2dc; transform:scale(1.06); }
+.directory-mobile-value .directory-whatsapp:focus-visible { outline:2px solid #16a34a; outline-offset:2px; }
+@media(prefers-color-scheme:dark) {
+  .directory-mobile-value .directory-whatsapp { background:#153a28; color:#4ade80; }
+  .directory-mobile-value .directory-whatsapp:hover { background:#1c5035; }
+}
