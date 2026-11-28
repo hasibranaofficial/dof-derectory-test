@@ -6,7 +6,7 @@ import { groupBy, OfficeUrl } from "@/components/ui";
 import DirectoryOfficer from "@/components/DirectoryOfficer";
 import BranchDirectory from "@/components/BranchDirectory";
 
-export default async function OfficeView({ office, people }: { office: Office; people: Officer[] }) {
+export default async function OfficeView({ office, people, employees = [] }: { office: Office; people: Officer[]; employees?: Officer[] }) {
   const cat = categoryBySlug(office.category);
   const branches = groupBy(people, (p) => p.branch ?? "");
   const hasBranches = branches.length > 1 || (branches.length === 1 && branches[0][0] !== "");
@@ -69,7 +69,7 @@ export default async function OfficeView({ office, people }: { office: Office; p
               </div>
             )}
           </dl>
-          <p className="mt-3 text-sm text-slate-500">মোট কর্মকর্তা: {people.length} জন</p>
+          <p className="mt-3 text-sm text-slate-500">মোট কর্মকর্তা: {people.length} জন · মোট কর্মচারী: {employees.length} জন</p>
         </section>
 
         {office.slug === "hq" ? (
@@ -113,6 +113,20 @@ export default async function OfficeView({ office, people }: { office: Office; p
               </div>
             </section>
           ))
+        )}
+
+        {employees.length > 0 && (
+          <section className="mt-8 border-t border-slate-200 pt-6">
+            <h2 className="mb-3 flex items-center gap-2 border-l-4 border-sky-600 pl-3 text-lg font-bold text-sky-900">
+              কর্মচারীবৃন্দ
+              <span className="rounded-full bg-sky-100 px-2 py-0.5 text-xs font-medium text-sky-700">{employees.length}</span>
+            </h2>
+            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {employees.map((p) => (
+                <DirectoryOfficer key={p.id} p={p} />
+              ))}
+            </div>
+          </section>
         )}
 
         {upazilas.length > 0 && (
