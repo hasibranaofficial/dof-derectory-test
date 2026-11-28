@@ -21,7 +21,7 @@ type SeedOffice = {
   category: string; slug: string; name: string; name_en?: string | null; url?: string | null;
   email?: string | null; phone?: string | null; address?: string | null; district?: string | null;
   division?: string | null; upazila?: string | null; kind?: string | null; sort?: number;
-  officers?: SeedOfficer[];
+  officers?: SeedOfficer[];\n  employees?: SeedOfficer[];
 };
 const records = seed as SeedOffice[];
 const offices: Office[] = records.map((o, i) => ({
@@ -40,6 +40,14 @@ const officers: Officer[] = records.flatMap((o, i) => (o.officers ?? []).map((p,
     : officerPhotoMap[o.slug]?.[`${p.name ?? ""}|||${p.designation ?? ""}`]
       ? SUPABASE_PHOTO_BASE + officerPhotoMap[o.slug][`${p.name ?? ""}|||${p.designation ?? ""}`]
       : p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
+  fallbackPhoto: p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
+})));
+const employees: Officer[] = records.flatMap((o, i) => (o.employees ?? []).map((p, j) => ({
+  id: -(i * 1000 + j + 1), officeId: i + 1, branch: p.branch ?? null, sort: j,
+  name: p.name ?? "", designation: p.designation ?? "", email: p.email ?? null,
+  phone: p.phone ?? null, mobile: p.mobile ?? null, room: p.room ?? null,
+  fax: p.fax ?? null, bcs: p.bcs ?? null, joined: p.joined ?? null,
+  photo: p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
   fallbackPhoto: p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
 })));
 function officersId(officeIndex: number, officerIndex: number) {
