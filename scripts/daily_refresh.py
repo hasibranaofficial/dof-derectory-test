@@ -111,13 +111,21 @@ def extract_people(html, page_url):
         image = tr.find("img")
         photo_src = ""
         if image:
-            for attr in ("src", "data-src", "data-original", "data-lazy-src", "data-original-src"):
+            for attr in ("src", "data-src", "data-original", "data-lazy-src", "data-original-src", "data-echo", "data-url"):
                 candidate = clean(image.get(attr))
                 if candidate and not candidate.startswith("data:"):
                     photo_src = candidate
                     break
-            if not photo_src and image.get("srcset"):
-                photo_src = clean(image.get("srcset")).split(",")[0].strip().split(" ")[0]
+            if not photo_src:
+                srcset = clean(image.get("srcset") or image.get("data-srcset"))
+                if srcset:
+                    photo_src = srcset.split(",")[0].strip().split(" ")[0]
+            if not photo_src:
+                source = image.find_parent("picture")
+                if source:
+                    src = source.find("source", srcset=True)
+                    if src:
+                        photo_src = clean(src.get("srcset")).split(",")[0].strip().split(" ")[0]
         photo_url = urljoin(page_url, photo_src) if photo_src else ""
         phone_value = re.sub(r"[^\d০-৯+()-]", "", phone_match)
         found.append({
@@ -165,11 +173,21 @@ def extract_people(html, page_url):
             image = block.find("img")
             photo_src = ""
             if image:
-                for attr in ("src","data-src","data-original","data-lazy-src","data-original-src"):
+                for attr in ("src","data-src","data-original","data-lazy-src","data-original-src","data-echo","data-url"):
                     candidate = clean(image.get(attr))
                     if candidate and not candidate.startswith("data:"):
                         photo_src = candidate
                         break
+                if not photo_src:
+                    srcset = clean(image.get("srcset") or image.get("data-srcset"))
+                    if srcset:
+                        photo_src = srcset.split(",")[0].strip().split(" ")[0]
+                if not photo_src:
+                    picture = image.find_parent("picture")
+                    if picture:
+                        source = picture.find("source", srcset=True)
+                        if source:
+                            photo_src = clean(source.get("srcset")).split(",")[0].strip().split(" ")[0]
             bcs = extract_bcs(text)
             found.append({
                 "name": name, "designation": designation,
