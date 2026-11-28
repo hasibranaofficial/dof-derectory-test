@@ -42,12 +42,15 @@ jobs:
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/daily_refresh.py
+      - name: Refresh employee profiles for pilot offices
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-photos]'))
+        run: python scripts/refresh_employees.py
       - name: Mirror Supabase portraits to same-origin static assets
         run: python scripts/sync_supabase_photos.py
       - name: Commit data refresh report
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-photos]'))
         run: |
-          if ! git diff --quiet -- data/seed.json data/photo-map.json data/photo-local-map.json data/photo-local-state.json data/photo-sync-report.json data/last-refresh.json public/photos; then
+          if ! git diff --quiet -- data/seed.json data/photo-map.json data/photo-local-map.json data/photo-local-state.json data/photo-sync-report.json data/last-refresh.json data/employee-refresh.json data/employee-refresh.json public/photos; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/seed.json data/photo-map.json data/photo-local-map.json data/photo-local-state.json data/photo-sync-report.json data/last-refresh.json
