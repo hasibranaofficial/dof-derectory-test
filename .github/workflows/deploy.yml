@@ -51,11 +51,12 @@ jobs:
       - name: Commit data refresh report
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh-photos]') || contains(github.event.head_commit.message, '[refresh-employees]') || contains(github.event.head_commit.message, '[mirror-photos-only]')))
         run: |
-          if ! git diff --quiet -- data/seed.json data/photo-map.json data/photo-local-map.json data/photo-local-state.json data/photo-sync-report.json data/last-refresh.json data/employee-refresh.json public/photos; then
+          # Stage generated data and mirrored portraits without assuming every
+          # optional report file exists in every workflow run.
+          git add -A -- data public/photos
+          if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/seed.json data/photo-map.json data/photo-local-map.json data/photo-local-state.json data/photo-sync-report.json data/last-refresh.json data/employee-refresh.json
-            if [ -d public/photos ]; then git add public/photos; fi
             git commit -m "Daily official directory refresh [skip ci]"
             git push
           fi
