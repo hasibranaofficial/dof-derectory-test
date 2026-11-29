@@ -1,10 +1,20 @@
 import seed from "../../data/seed.json";
-import photoMap from "../../data/photo-map.json";
 import localPhotoMap from "../../data/photo-local-map.json";
 
-const SUPABASE_PHOTO_BASE = "https://hlgtsigojqmpyqrrypye.supabase.co/storage/v1/object/public/photos/";
-const officerPhotoMap = photoMap as Record<string, Record<string, string>>;
+// Public directory pages must use the GitHub Pages photo mirror first.
+// Keep non-Supabase official source URLs as a fallback, but never request
+// portraits from Supabase Storage in the visitor-facing application.
 const localOfficerPhotoMap = localPhotoMap as Record<string, Record<string, string>>;
+const SITE_BASE = "/dof-derectory-test";
+
+function safeSourcePhoto(value?: string | null): string | null {
+  if (!value) return null;
+  if (/^https?:\/\//i.test(value)) {
+    if (/\.supabase\.co\/storage\/v1\/object\//i.test(value)) return null;
+    return value;
+  }
+  return value.startsWith("/") ? SITE_BASE + value : null;
+}
 
 export interface Office {
   id: number; slug: string; category: string; name: string; nameEn: string | null;
@@ -37,19 +47,17 @@ const officers: Officer[] = records.flatMap((o, i) => (o.officers ?? []).map((p,
   phone: p.phone ?? null, mobile: p.mobile ?? null, room: p.room ?? null,
   fax: p.fax ?? null, bcs: p.bcs ?? null, joined: p.joined ?? null,
   photo: localOfficerPhotoMap[o.slug]?.[`${p.name ?? ""}|||${p.designation ?? ""}`]
-    ? "/dof-derectory-test" + localOfficerPhotoMap[o.slug][`${p.name ?? ""}|||${p.designation ?? ""}`]
-    : officerPhotoMap[o.slug]?.[`${p.name ?? ""}|||${p.designation ?? ""}`]
-      ? SUPABASE_PHOTO_BASE + officerPhotoMap[o.slug][`${p.name ?? ""}|||${p.designation ?? ""}`]
-      : p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
-  fallbackPhoto: p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
+    ? SITE_BASE + localOfficerPhotoMap[o.slug][`${p.name ?? ""}|||${p.designation ?? ""}`]
+    : safeSourcePhoto(p.photo),
+  fallbackPhoto: safeSourcePhoto(p.photo),
 })));
 const employees: Officer[] = records.flatMap((o, i) => (o.employees ?? []).map((p, j) => ({
   id: -(i * 1000 + j + 1), officeId: i + 1, branch: p.branch ?? null, sort: j,
   name: p.name ?? "", designation: p.designation ?? "", email: p.email ?? null,
   phone: p.phone ?? null, mobile: p.mobile ?? null, room: p.room ?? null,
   fax: p.fax ?? null, bcs: p.bcs ?? null, joined: p.joined ?? null,
-  photo: p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
-  fallbackPhoto: p.photo ? (p.photo.startsWith("http") ? p.photo : "/dof-derectory-test" + p.photo) : null,
+  photo: safeSourcePhoto(p.photo),
+  fallbackPhoto: safeSourcePhoto(p.photo),
 })));
 function officersId(officeIndex: number, officerIndex: number) {
   let id = 1;
