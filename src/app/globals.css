@@ -366,3 +366,27 @@ main.mx-auto.max-w-7xl .office-card > div:last-child { display:flex; justify-con
   .search-result-mobile { font-size:12px; }
   .search-result-whatsapp { width:31px; height:31px; }
 }
+
+
+/* Search results reuse the same expandable officer card and portrait as office pages */
+.search-results-page .directory-person { padding:0; }
+.search-results-page .directory-person-row { padding:12px 0 8px; }
+.search-results-page .directory-person-office { margin:0 0 5px 70px; color:var(--acc); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.search-results-page .directory-person-office a { color:var(--acc); text-decoration:none; }
+.search-results-page .directory-person-office a:hover { text-decoration:underline; }
+.search-results-page .directory-search-mobile { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:0 0 12px 70px; color:var(--ink); font-size:13px; }
+.search-results-page .directory-search-mobile > a:first-child { color:var(--ink); font-weight:600; text-decoration:none; }
+.search-results-page .directory-phone-label { color:var(--mute); font-size:12px; font-weight:400; }
+.search-results-page .directory-search-mobile .directory-whatsapp { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:#e7f8ed; color:#16a34a; text-decoration:none; }
+.search-results-page .directory-search-mobile .directory-whatsapp svg { width:19px; height:19px; }
+.search-results-page .directory-person-details .directory-phone-label { color:var(--mute); font-size:12px; }
+@media(prefers-color-scheme:dark) {
+  .search-results-page .directory-search-mobile .directory-whatsapp { background:#153a28; color:#4ade80; }
+}
+.search-suggestion-avatar { width:40px; height:40px; flex:none; border-radius:50%; object-fit:cover; background:var(--accbg); }
+.search-suggestion-avatar-fallback { display:grid; place-items:center; color:var(--acc); font-weight:700; }
+.search-results a.search-suggestion { text-decoration:none; }
+@media(max-width:480px) {
+  .search-results-page .directory-person-office,
+  .search-results-page .directory-search-mobile { margin-left:0; }
+}
