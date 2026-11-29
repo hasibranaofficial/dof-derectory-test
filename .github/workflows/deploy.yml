@@ -1,13 +1,23 @@
 name: Build, refresh and deploy DFD test site
-# A fresh workflow run avoids duplicate github-pages artifacts after retries.
-# Daily schedule: 00:15 Bangladesh time (18:15 UTC); manual dispatch remains available.
+# Daily refresh: 00:15 Bangladesh time (18:15 UTC).
+# Manual runs build/deploy only unless the operator explicitly opts in.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      refresh_data:
+        description: "Run official office and employee data refresh"
+        required: false
+        type: boolean
+        default: false
+      mirror_photos:
+        description: "Check and mirror officer photos (conditional GET)"
+        required: false
+        type: boolean
+        default: false
   schedule:
-    # 00:15 Bangladesh time (UTC+6), every day
     - cron: "15 18 * * *"
 
 permissions:
@@ -37,23 +47,20 @@ jobs:
           python-version: "3.12"
       - name: Install scraper dependencies
         run: pip install requests beautifulsoup4 pillow
-      - name: Refresh official office data (scheduled/manual only)
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-photos]'))
+      - name: Refresh official office data
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-photos]'))
         env:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scripts/daily_refresh.py
       - name: Refresh employee profiles for pilot offices
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-employees]'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-employees]'))
         run: python scripts/refresh_employees.py
-      # [mirror-photos-only] verify unchanged portraits are skipped on the next mirror run.
-      - name: Mirror Supabase portraits to same-origin static assets
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh-photos]') || contains(github.event.head_commit.message, '[refresh-employees]') || contains(github.event.head_commit.message, '[mirror-photos-only]')))
+      - name: Mirror Supabase portraits using conditional GET
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mirror_photos) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh-photos]') || contains(github.event.head_commit.message, '[refresh-employees]') || contains(github.event.head_commit.message, '[mirror-photos-only]')))
         run: python scripts/sync_supabase_photos.py
       - name: Commit data refresh report
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh-photos]') || contains(github.event.head_commit.message, '[refresh-employees]') || contains(github.event.head_commit.message, '[mirror-photos-only]')))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.refresh_data || inputs.mirror_photos)) || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh-photos]') || contains(github.event.head_commit.message, '[refresh-employees]') || contains(github.event.head_commit.message, '[mirror-photos-only]')))
         run: |
-          # Stage generated data and mirrored portraits without assuming every
-          # optional report file exists in every workflow run.
           git add -A -- data public/photos
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
