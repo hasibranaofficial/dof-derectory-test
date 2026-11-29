@@ -20,7 +20,7 @@ export function SearchBox() {
   useEffect(() => {
     const timer = window.setTimeout(() => setSuggestionQuery(query), 180);
     return () => window.clearTimeout(timer);
-  }, [query]);
+  }, [suggestionQuery]);
 
   const suggestions = useMemo(() => {
     if (Array.from(suggestionQuery.trim()).length < 2) return [];
@@ -47,7 +47,7 @@ export function SearchBox() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input name="q" value={query} onChange={e => { setQuery(e.target.value); setActive(true); }}
           onFocus={() => setActive(true)} onKeyDown={e => { if (e.key === "Escape") setActive(false); }}
-          placeholder="নাম, পদবি বা ক্যাডার আইডি দিয়ে খুঁজুন" aria-label="খুঁজুন" autoComplete="off"
+          placeholder="নাম, পদবি বা দপ্তরের নাম দিয়ে খুঁজুন" aria-label="খুঁজুন" autoComplete="off"
           aria-expanded={active && query.trim().length >= 2} />
         {query && <button type="button" className="search-clear" aria-label="মুছুন" onClick={() => { setQuery(""); setActive(false); }}>×</button>}
         <button type="submit" className="search-submit" aria-label="সার্চ করুন" title="সার্চ করুন">
