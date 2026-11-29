@@ -20,7 +20,7 @@ export function SearchBox() {
   useEffect(() => {
     const timer = window.setTimeout(() => setSuggestionQuery(query), 180);
     return () => window.clearTimeout(timer);
-  }, [suggestionQuery]);
+  }, [query]);
 
   const suggestions = useMemo(() => {
     if (Array.from(suggestionQuery.trim()).length < 2) return [];
@@ -31,7 +31,7 @@ export function SearchBox() {
       return rank < 0 ? [] : [{ person, office, rank }];
     }).sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn"))
       .slice(0, 12);
-  }, [query]);
+  }, [suggestionQuery]);
 
   function submitSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
