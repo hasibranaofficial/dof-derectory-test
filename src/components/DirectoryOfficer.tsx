@@ -22,7 +22,6 @@ export default function DirectoryOfficer({ p, officeName, officeHref, showMobile
     } else setImageFailed(true);
   };
   const mobileEntries = parsePhoneEntries(p.mobile);
-  const phoneEntries = parsePhoneEntries(p.phone);
   const tel = (s: string) => "tel:" + normDigits(s).replace(/[^\d+]/g, "");
   const designationBcs = (p.designation || "").match(/(?:বিসিএস|BCS|ক্যাডার)\s*(?:ব্যাচ\s*)?[-–—:：]?\s*([০-৯\d]{1,3}\s*(?:তম|th)?)/i)?.[1] || "";
   const bcsValue = p.bcs && p.bcs !== "০" && p.bcs !== "0" && p.bcs !== "-" ? p.bcs : designationBcs;
