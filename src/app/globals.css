@@ -390,3 +390,16 @@ main.mx-auto.max-w-7xl .office-card > div:last-child { display:flex; justify-con
   .search-results-page .directory-person-office,
   .search-results-page .directory-search-mobile { margin-left:0; }
 }
+
+.search-results-page .directory-search-mobile { align-items:flex-start; }
+.search-results-page .directory-search-phone-entry { display:inline-flex; align-items:center; flex-wrap:wrap; gap:6px; margin:0 10px 5px 0; }
+.search-results-page .directory-detail-phone-entry { display:inline-flex; align-items:center; flex-wrap:wrap; gap:7px; margin:2px 8px 3px 0; }
+.search-results-page .directory-detail-phone-entry > a:first-child { color:var(--acc); }
+.search-results-page .directory-search-phone-entry .directory-whatsapp,
+.search-results-page .directory-detail-phone-entry .directory-whatsapp { display:inline-flex; align-items:center; justify-content:center; width:27px; height:27px; border-radius:50%; background:#e7f8ed; color:#16a34a; text-decoration:none; }
+.search-results-page .directory-search-phone-entry .directory-whatsapp svg,
+.search-results-page .directory-detail-phone-entry .directory-whatsapp svg { width:18px; height:18px; }
+@media(prefers-color-scheme:dark) {
+  .search-results-page .directory-search-phone-entry .directory-whatsapp,
+  .search-results-page .directory-detail-phone-entry .directory-whatsapp { background:#153a28; color:#4ade80; }
+}
