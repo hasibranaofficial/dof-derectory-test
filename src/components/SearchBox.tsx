@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getAllOffices, getAllOfficers } from "@/lib/data";
@@ -14,12 +14,20 @@ export function SearchBox() {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(false);
+  const [suggestionQuery, setSuggestionQuery] = useState("");
+
+  // Keep keystrokes responsive; run the full-directory matcher only after typing pauses.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSuggestionQuery(query), 180);
+    return () => window.clearTimeout(timer);
+  }, [suggestionQuery]);
+
   const suggestions = useMemo(() => {
-    if (Array.from(query.trim()).length < 2) return [];
+    if (Array.from(suggestionQuery.trim()).length < 2) return [];
     return allOfficers.flatMap(person => {
       const office = officeById.get(person.officeId);
       if (!office) return [];
-      const rank = officerSearchRank(query, person, office);
+      const rank = officerSearchRank(suggestionQuery, person, office);
       return rank < 0 ? [] : [{ person, office, rank }];
     }).sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn"))
       .slice(0, 12);
