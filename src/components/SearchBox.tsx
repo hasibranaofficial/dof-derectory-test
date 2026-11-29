@@ -20,7 +20,7 @@ export function SearchBox() {
   useEffect(() => {
     const timer = window.setTimeout(() => setSuggestionQuery(query), 180);
     return () => window.clearTimeout(timer);
-  }, [suggestionQuery]);
+  }, [query]);
 
   const suggestions = useMemo(() => {
     if (Array.from(suggestionQuery.trim()).length < 2) return [];
