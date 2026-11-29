@@ -74,30 +74,28 @@ def extract_people(html, page_url):
         cells = [clean(c.get_text(" ", strip=True)) for c in tr.find_all(["td", "th"], recursive=False)]
         if len([c for c in cells if c]) < 2:
             continue
-        # Read BCS/cadre/batch columns from the table header when present.
+        # Keep cadre ID and BCS batch separate; "ক্যাডার আইডি" is not a batch.
         bcs_value = ""
+        cadre_id_value = ""
         table = tr.find_parent("table")
         if table:
             for header_row in table.find_all("tr"):
                 if header_row is tr:
                     break
                 headers = [clean(c.get_text(" ", strip=True)).lower() for c in header_row.find_all(["th", "td"], recursive=False)]
-                bcs_idx = next((i for i, h in enumerate(headers) if re.search(r"(বিসিএস|ক্যাডার|batch|cadre)", h, re.I)), None)
+                bcs_idx = next((i for i, h in enumerate(headers) if re.search(r"(বিসিএস|ব্যাচ|batch)", h, re.I)), None)
+                cadre_idx = next((i for i, h in enumerate(headers) if re.search(r"(ক্যাডার.*(আইডি|নং|নম্বর)|পরিচিতি.*(নং|নম্বর)|cadre.*(id|no|number))", h, re.I)), None)
                 if bcs_idx is not None and bcs_idx < len(cells):
                     bcs_value = cells[bcs_idx]
-                    break
-        # Also support explicit label/value cells when no header row exists.
-        if not bcs_value:
-            for i, cell in enumerate(cells):
-                if re.search(r"(বিসিএস|ক্যাডার|batch|cadre)", cell, re.I):
-                    candidate = re.sub(r"^(বিসিএস(?:\s*\(মৎস্য\))?|ক্যাডার|batch|cadre)(?:\s*ব্যাচ)?\s*[:：-]?\s*", "", cell, flags=re.I).strip()
-                    if candidate and candidate != cell:
-                        bcs_value = candidate
-                    elif i + 1 < len(cells):
-                        bcs_value = cells[i + 1]
+                if cadre_idx is not None and cadre_idx < len(cells):
+                    cadre_id_value = cells[cadre_idx]
+                if bcs_value or cadre_id_value:
                     break
         if not bcs_value:
             bcs_value = extract_bcs(" ".join(cells))
+        if not cadre_id_value:
+            cadre_match = re.search(r"(?:ক্যাডার\s*(?:আইডি|নং|নম্বর)|পরিচিতি\s*(?:নং|নম্বর)|cadre\s*(?:id|no|number))\s*[:：#-]?\s*([A-Za-z0-9০-৯/-]+)", " ".join(cells), re.I)
+            cadre_id_value = clean(cadre_match.group(1)) if cadre_match else ""
         name_idx = next((i for i,c in enumerate(cells) if is_probable_name(c)), None)
         if name_idx is None:
             continue
@@ -136,6 +134,7 @@ def extract_people(html, page_url):
             "room": next((re.sub(r"^(কক্ষ|রুম|room|কক্ষ নং)\s*[:：-]?\s*", "", c, flags=re.I) for c in cells if re.search(r"(কক্ষ|রুম|room)", c, re.I)), ""),
             "fax": next((re.sub(r"^(ফ্যাক্স|fax)\s*[:：-]?\s*", "", c, flags=re.I) for c in cells if re.search(r"(ফ্যাক্স|fax)", c, re.I)), ""),
             "bcs": bcs_value,
+            "cadre_id": cadre_id_value,
             "photo_url": photo_url
         })
 
@@ -195,6 +194,7 @@ def extract_people(html, page_url):
                 "phone": re.sub(r"[^\d০-৯+()-]", "", phones[0]) if phones else "",
                 "mobile": re.sub(r"[^\d০-৯+()-]", "", phones[0]) if phones and re.search(r"(মোবাইল|mobile|cell)", text, re.I) else "",
                 "room": "", "fax": "", "bcs": bcs,
+                "cadre_id": (re.search(r"(?:ক্যাডার\s*(?:আইডি|নং|নম্বর)|পরিচিতি\s*(?:নং|নম্বর)|cadre\s*(?:id|no|number))\s*[:：#-]?\s*([A-Za-z0-9০-৯/-]+)", text, re.I) or [None, ""])[1],
                 "photo_url": urljoin(page_url, photo_src) if photo_src else ""
             })
     for script in soup.find_all("script", type="application/ld+json"):
@@ -355,7 +355,7 @@ def main():
                 if len(candidates) == 1:
                     old = candidates[0]
                     record_changed = False
-                    for field in ("designation", "email", "phone", "mobile", "room", "fax", "bcs", "photo"):
+                    for field in ("designation", "email", "phone", "mobile", "room", "fax", "bcs", "cadre_id", "joined", "photo"):
                         value = person.get(field) or ""
                         if not value:
                             continue
@@ -375,7 +375,7 @@ def main():
                         "branch": "",
                         "name": person["name"], "designation": person["designation"],
                         "email": person.get("email", ""), "phone": person.get("phone", ""),
-                        "mobile": person.get("mobile", ""), "room": person.get("room", ""), "fax": person.get("fax", ""), "bcs": person.get("bcs", ""), "joined": "",
+                        "mobile": person.get("mobile", ""), "room": person.get("room", ""), "fax": person.get("fax", ""), "bcs": person.get("bcs", ""), "cadre_id": person.get("cadre_id", ""), "joined": person.get("joined", ""),
                         "photo": person.get("photo", "")
                     }
                     current.append(new_person)
