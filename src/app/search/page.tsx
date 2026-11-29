@@ -59,7 +59,7 @@ export default function SearchPage() {
   }, [q]);
 
   return <>
-    <main className="mx-auto max-w-7xl px-4 py-6">
+    <main className="search-page mx-auto max-w-7xl px-4 py-6">
       <div className="mb-5 rounded-2xl bg-emerald-800 p-4">
         <form onSubmit={e => { e.preventDefault(); }} className="flex gap-2">
           <input value={query} onChange={e => setQuery(e.target.value)} autoFocus
@@ -80,7 +80,7 @@ export default function SearchPage() {
         {results.offices.length > 0 && <section className="mb-8">
           <h2 className="mb-3 text-lg font-bold text-sky-900">দপ্তরসমূহ ({results.totalOffices.toLocaleString("bn-BD")})</h2>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {results.offices.map(o => <div key={o.slug} className="rounded-xl border bg-white p-3">
+            {results.offices.map(o => <div key={o.slug} className="search-office-card rounded-xl border bg-white p-3">
               <Link href={`/office/${o.slug}`} className="font-semibold hover:text-emerald-700">{o.name}</Link>
               {(o.district || o.upazila) && <p className="mt-1 text-xs text-slate-500">{[o.upazila,o.district].filter(Boolean).join(" · ")}</p>}
             </div>)}
@@ -90,11 +90,11 @@ export default function SearchPage() {
         {results.officers.length > 0 && <section>
           <h2 className="mb-3 text-lg font-bold text-emerald-900">কর্মকর্তা-কর্মচারী ({results.totalOfficers.toLocaleString("bn-BD")})</h2>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {results.officers.map(({p,o,i}) => <article key={o.slug+"-"+i} className="flex gap-3 rounded-xl border bg-white p-3">
+            {results.officers.map(({p,o,i}) => <article key={o.slug+"-"+i} className="search-officer-card flex gap-3 rounded-xl border bg-white p-3">
               <div className="min-w-0">
-                <div className="font-semibold">{p.name}</div>
-                <div className="text-sm text-emerald-800">{p.designation}</div>
-                <Link className="text-xs text-slate-500 hover:underline" href={`/office/${o.slug}`}>{o.name}</Link>
+                <div className="search-officer-name font-semibold">{p.name || "নাম প্রদর্শিত নয়"}</div>
+                <div className="search-officer-designation text-sm">{p.designation}</div>
+                <Link className="search-officer-office text-xs hover:underline" href={`/office/${o.slug}`}>{o.name}</Link>
                 {p.mobile && <div className="text-sm">{p.mobile}</div>}
                 {p.email && <div className="text-sm">{p.email}</div>}
               </div>
