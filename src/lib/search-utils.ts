@@ -8,7 +8,7 @@ function tokenMatches(queryToken: string, candidateToken: string): boolean {
   if (!q || !c) return false;
   if (c === q || (Array.from(q).length >= 2 && c.startsWith(q))) return true;
   const qKey = skeleton(q), cKey = skeleton(c);
-  return qKey.length >= 3 && cKey.length >= qKey.length && cKey.startsWith(qKey);
+  return qKey.length >= 2 && cKey.length >= qKey.length && cKey.startsWith(qKey);
 }
 
 function fieldMatches(query: string, field?: string | null): boolean {
