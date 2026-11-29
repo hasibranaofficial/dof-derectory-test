@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Mirror mapped Supabase officer portraits into same-origin static WebP assets.
+"""Mirror mapped Supabase portraits into same-origin static WebP assets.
 
-This avoids browser cross-origin/storage delivery problems on GitHub Pages and
-keeps the public directory independent of the Supabase image host at runtime.
+Use conditional GETs so unchanged objects return 304 without transferring image
+bodies. Existing local files and mappings are retained on every failed request.
 """
 from __future__ import annotations
 import concurrent.futures as cf
@@ -21,14 +21,13 @@ REPORT_FILE = ROOT / "data" / "photo-sync-report.json"
 PHOTO_DIR = ROOT / "public" / "photos"
 SUPABASE_URL = "https://hlgtsigojqmpyqrrypye.supabase.co"
 BASE = SUPABASE_URL + "/storage/v1/object/public/photos/"
-HEADERS = {"User-Agent": "DFD-Directory-Photo-Mirror/1.0"}
+HEADERS = {"User-Agent": "DFD-Directory-Photo-Mirror/1.1"}
 TIMEOUT = 25
 
 def read_json(path):
     if not path.exists():
         return {}
     raw = path.read_text(encoding="utf-8").strip()
-    # Recover files written by the earlier version with a literal \\n suffix.
     if raw.endswith(chr(92) + "n"):
         raw = raw[:-2].rstrip()
     return json.loads(raw) if raw else {}
@@ -39,22 +38,20 @@ def download_one(item):
     old_path = local_map.get(slug, {}).get(key)
     old_state = state.get(slug, {}).get(key, {})
     old_file = ROOT / "public" / old_path.lstrip("/") if old_path else None
-    etag = ""
+    headers = dict(HEADERS)
+    # Only trust a validator when the corresponding local asset is present.
+    if old_file and old_file.is_file() and old_state.get("etag"):
+        headers["If-None-Match"] = '"' + old_state["etag"].strip('"') + '"'
     try:
-        h = requests.head(url, headers=HEADERS, timeout=TIMEOUT)
-        if h.ok:
-            etag = h.headers.get("ETag", "").strip('"')
-        if old_file and old_file.is_file() and etag and old_state.get("etag") == etag:
+        r = requests.get(url, headers=headers, timeout=TIMEOUT)
+        if r.status_code == 304 and old_file and old_file.is_file():
             return (slug, key, old_path, old_state, "unchanged")
-    except Exception:
-        pass
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=TIMEOUT)
         r.raise_for_status()
         raw = r.content
         if not raw or len(raw) > 12 * 1024 * 1024:
             raise ValueError("invalid image size")
         content_sha = hashlib.sha256(raw).hexdigest()
+        etag = r.headers.get("ETag", "").strip('"')
         if old_file and old_file.is_file() and old_state.get("sha256") == content_sha:
             next_state = {"etag": etag or old_state.get("etag", ""), "sha256": content_sha}
             return (slug, key, old_path, next_state, "unchanged")
@@ -66,7 +63,7 @@ def download_one(item):
             target.parent.mkdir(parents=True, exist_ok=True)
             im.save(target, "WEBP", quality=80, method=6)
         next_path = "/photos/" + filename
-        next_state = {"etag": etag or r.headers.get("ETag", "").strip('"'), "sha256": content_sha}
+        next_state = {"etag": etag, "sha256": content_sha}
         return (slug, key, next_path, next_state, "updated")
     except Exception as exc:
         return (slug, key, old_path, old_state, "failed:" + type(exc).__name__)
@@ -78,7 +75,8 @@ items = [(slug, key, remote) for slug, people in photo_map.items()
          for key, remote in people.items() if isinstance(remote, str) and remote]
 counts = {"mapped": len(items), "updated": 0, "unchanged": 0, "failed": 0}
 failures = []
-with cf.ThreadPoolExecutor(max_workers=12) as pool:
+# Lower concurrency to avoid bursts against Supabase Storage.
+with cf.ThreadPoolExecutor(max_workers=4) as pool:
     for slug, key, path, meta, status in pool.map(download_one, items):
         if path:
             local_map.setdefault(slug, {})[key] = path
