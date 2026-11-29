@@ -315,3 +315,54 @@ main.mx-auto.max-w-7xl .office-card > div:last-child { display:flex; justify-con
 .search-page .search-office-card p { color:var(--mute) !important; }
 .search-page .search-officer-card:hover,
 .search-page .search-office-card:hover { border-color:var(--acc) !important; }
+
+
+/* Search UX: dark green autocomplete with white names and theme-green details */
+.search-form .search-submit {
+  display:grid !important; place-items:center; position:absolute; right:7px; top:50%;
+  transform:translateY(-50%); width:36px; height:36px; padding:0; border:0;
+  border-radius:10px; background:var(--acc); color:#fff; cursor:pointer;
+}
+.search-form .search-submit svg { position:static; width:19px; height:19px; transform:none; stroke:currentColor; }
+.search-form .search-clear { display:grid !important; place-items:center; position:absolute; right:49px; top:50%;
+  transform:translateY(-50%); width:28px; height:28px; padding:0; border:0; border-radius:50%;
+  background:var(--accbg); color:var(--acc); font-size:20px; line-height:1; cursor:pointer; }
+.search-form input { padding-right:92px; }
+.search-results { background:#073f35 !important; border-color:#176b56 !important; }
+.search-results a.search-suggestion { background:#073f35 !important; border-color:#176b56 !important; text-decoration:none; }
+.search-results a.search-suggestion:hover { background:#0b5948 !important; }
+.search-suggestion-name { color:#fff !important; font-size:15px; font-weight:700; line-height:1.5; }
+.search-suggestion-designation { color:#8ee0b0 !important; font-weight:600; line-height:1.55; }
+.search-suggestion-office { color:#63c995 !important; line-height:1.55; }
+.search-results p { background:#073f35 !important; color:#d8eee4 !important; }
+
+/* Search results: complete officer list with contact and WhatsApp */
+.search-results-heading { margin:0 0 12px; }
+.search-results-heading h1 { margin:0; color:var(--ink); font-size:21px; font-weight:700; }
+.search-results-heading p { margin:4px 0 0; color:var(--mute); font-size:13px; }
+.search-results-page .search-results-list { display:block !important; }
+.search-result-row { display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:13px 2px; border-bottom:1px solid var(--line); background:transparent; }
+.search-result-main { min-width:0; flex:1; }
+.search-result-name { color:var(--ink); font-size:16px; font-weight:700; line-height:1.5; overflow-wrap:anywhere; }
+.search-result-designation { margin-top:2px; color:var(--acc); font-size:13px; font-weight:600; line-height:1.5; }
+.search-result-office { display:inline-block; margin-top:3px; color:var(--acc); font-size:12px; line-height:1.5; text-decoration:none; overflow-wrap:anywhere; }
+.search-result-office:hover { text-decoration:underline; }
+.search-result-contact { display:flex; flex:none; align-items:center; gap:8px; }
+.search-result-mobile { color:var(--ink); font-size:13px; font-weight:600; text-decoration:none; white-space:nowrap; }
+.search-result-no-mobile { color:var(--mute); font-size:11px; }
+.search-result-whatsapp { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+  flex:none; border-radius:50%; background:#e7f8ed; color:#16a34a; text-decoration:none; }
+.search-result-whatsapp svg { width:22px; height:22px; }
+.search-result-whatsapp:hover { background:#d1f2dc; }
+.search-empty { padding:14px 0; color:var(--mute); font-size:14px; }
+@media(prefers-color-scheme:dark) {
+  .search-result-whatsapp { background:#153a28; color:#4ade80; }
+  .search-result-whatsapp:hover { background:#1c5035; }
+}
+@media(max-width:480px) {
+  .search-result-row { align-items:flex-start; gap:8px; }
+  .search-result-contact { flex-direction:column; align-items:flex-end; gap:5px; }
+  .search-result-mobile { font-size:12px; }
+  .search-result-whatsapp { width:31px; height:31px; }
+}
