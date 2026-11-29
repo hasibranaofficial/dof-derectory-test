@@ -59,7 +59,10 @@ export function parsePhoneEntries(value?: string | null): PhoneEntry[] {
 
 export function phoneLinks(number: string) {
   let digits = normDigits(number).replace(/\D/g, "");
-  const tel = digits ? "tel:+" + digits : "";
+  let telNumber = digits;
+  if (/^8801[3-9]\d{8}$/.test(digits)) telNumber = "+" + digits;
+  else if (/^1[3-9]\d{8}$/.test(digits)) telNumber = "0" + digits;
+  const tel = telNumber ? "tel:" + telNumber : "";
   if (/^01[3-9]\d{8}$/.test(digits)) digits = "88" + digits;
   else if (/^1[3-9]\d{8}$/.test(digits)) digits = "880" + digits;
   return { tel, whatsapp: digits ? "https://wa.me/" + digits : "" };
