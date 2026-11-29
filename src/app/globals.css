@@ -290,3 +290,28 @@ main.mx-auto.max-w-7xl .office-card > div:last-child { display:flex; justify-con
 .search-results a { background: var(--card) !important; }
 .search-results a:hover { background: var(--accbg) !important; }
 .search-results p { background: var(--card) !important; color: var(--mute) !important; }
+
+
+/* Search page: high-contrast result cards in both light and dark themes */
+.search-page article.search-officer-card,
+.search-page .search-office-card {
+  display:block !important;
+  min-width:0;
+  margin:0;
+  padding:14px !important;
+  border:1px solid var(--line) !important;
+  border-radius:14px !important;
+  border-bottom:1px solid var(--line) !important;
+  background:var(--card) !important;
+  color:var(--ink) !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.07) !important;
+}
+.search-page article.search-officer-card { display:flex !important; align-items:flex-start; gap:12px; }
+.search-page .search-officer-name { color:var(--ink) !important; font-size:16px; font-weight:700; line-height:1.5; overflow-wrap:anywhere; }
+.search-page .search-officer-designation { margin-top:3px; color:var(--acc) !important; font-size:13px; font-weight:600; line-height:1.5; }
+.search-page .search-officer-office { display:inline-block; margin-top:5px; color:var(--mute) !important; font-size:12px; line-height:1.5; }
+.search-page .search-officer-card > div > .text-sm { color:var(--ink) !important; overflow-wrap:anywhere; }
+.search-page .search-office-card > a { color:var(--ink) !important; font-weight:700; }
+.search-page .search-office-card p { color:var(--mute) !important; }
+.search-page .search-officer-card:hover,
+.search-page .search-office-card:hover { border-color:var(--acc) !important; }
