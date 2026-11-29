@@ -7,7 +7,7 @@ import { getAllOffices, getAllOfficers } from "@/lib/data";
 import { officerSearchRank } from "@/lib/search-utils";
 
 const offices = getAllOffices();
-const officeById = new Map(offices.map(office => [office.id, office]));
+const officeById = new Map(offices.map(office => [office.id, office] as const));
 const allOfficers = getAllOfficers();
 
 function SearchContent() {
@@ -16,13 +16,12 @@ function SearchContent() {
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
-    return allOfficers.map(person => {
+    return allOfficers.flatMap(person => {
       const office = officeById.get(person.officeId);
-      if (!office) return null;
+      if (!office) return [];
       const rank = officerSearchRank(query, person, office);
-      return rank < 0 ? null : { person, office, rank };
-    }).filter((item): item is NonNullable<typeof item> => item !== null)
-      .sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn"));
+      return rank < 0 ? [] : [{ person, office, rank }];
+    }).sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn"));
   }, [query]);
 
   return (
