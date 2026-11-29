@@ -45,6 +45,7 @@ jobs:
       - name: Refresh employee profiles for pilot offices
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-employees]'))
         run: python scripts/refresh_employees.py
+      # [mirror-photos-only] rerun the one-time initial mirror without scraping office data.
       - name: Mirror Supabase portraits to same-origin static assets
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[refresh-photos]') || contains(github.event.head_commit.message, '[refresh-employees]') || contains(github.event.head_commit.message, '[mirror-photos-only]')))
         run: python scripts/sync_supabase_photos.py
