@@ -1,3 +1,4 @@
+# One-time targeted QAM portrait repair trigger [refresh-qam-photos]
 #!/usr/bin/env python3
 """Mirror official QAM officer portraits locally; additive and non-destructive."""
 from __future__ import annotations
