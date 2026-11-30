@@ -1,17 +1,16 @@
 {
   "source": "/pages/staff-profiles",
   "offices_checked": 703,
-  "offices_with_employees": 471,
-  "offices_with_errors": 198,
-  "rows_found": 1237,
-  "new_employees": 1233,
-  "updated_employees": 8,
-  "photos_saved": 1217,
+  "offices_with_employees": 537,
+  "offices_with_errors": 130,
+  "rows_found": 1589,
+  "new_employees": 354,
+  "updated_employees": 18,
+  "photos_saved": 352,
   "sources": {
     "hq": {
-      "status": "SSLError",
-      "url": "https://fisheries.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "no_employee_rows_found",
+      "url": "https://fisheries.gov.bd/pages/staff-profiles"
     },
     "div-dhaka": {
       "status": "HTTPError",
@@ -19,37 +18,32 @@
       "error": "403 Client Error: Forbidden for url: http://fisheries.dhakadiv.gov.bd/pages/staff-profiles"
     },
     "div-rajshahi": {
-      "status": "SSLError",
-      "url": "http://fisheries.rajshahidiv.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.rajshahidiv.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.rajshahidiv.gov.bd/pages/staff-profiles"
     },
     "div-chattogram": {
-      "status": "SSLError",
-      "url": "http://fisheries.chittagongdiv.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.chittagongdiv.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.chittagongdiv.gov.bd/pages/staff-profiles"
     },
     "div-sylhet": {
       "status": "ok",
       "url": "https://fisheries.sylhetdiv.gov.bd/pages/staff-profiles"
     },
     "div-khulna": {
-      "status": "SSLError",
-      "url": "http://fisheries.khulnadiv.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.khulnadiv.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.khulnadiv.gov.bd/pages/staff-profiles"
     },
     "div-barishal": {
-      "status": "SSLError",
-      "url": "http://fisheries.barisaldiv.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.barisaldiv.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.barisaldiv.gov.bd/pages/staff-profiles"
     },
     "div-rangpur": {
       "status": "ok",
       "url": "https://fisheries.rangpurdiv.gov.bd/pages/staff-profiles"
     },
     "div-mymensingh": {
-      "status": "SSLError",
-      "url": "http://fisheries.mymensinghdiv.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.mymensinghdiv.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.mymensinghdiv.gov.bd/pages/staff-profiles"
     },
     "fiqc-dhaka": {
       "status": "no_employee_rows_found",
@@ -80,29 +74,24 @@
       "url": "https://fta.fisheries.gov.bd/pages/staff-profiles"
     },
     "fdi-chandpur": {
-      "status": "SSLError",
-      "url": "https://fdi.chandpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fdi.chandpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fdi.chandpur.gov.bd/pages/staff-profiles"
     },
     "fdi-sirajganj": {
-      "status": "SSLError",
-      "url": "https://fdi.sirajganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fdi.sirajganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fdi.sirajganj.gov.bd/pages/staff-profiles"
     },
     "fdi-gopalganj": {
-      "status": "SSLError",
-      "url": "https://fdi.gopalganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fdi.gopalganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fdi.gopalganj.gov.bd/pages/staff-profiles"
     },
     "fdi-kishoreganj": {
-      "status": "SSLError",
-      "url": "https://fdi.kishoreganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fdi.kishoreganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fdi.kishoreganj.gov.bd/pages/staff-profiles"
     },
     "fti-chandpur": {
-      "status": "SSLError",
-      "url": "https://fti.chandpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fti.chandpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fti.chandpur.gov.bd/pages/staff-profiles"
     },
     "ftc-kotchandpur": {
       "status": "ok",
@@ -113,9 +102,8 @@
       "url": "https://fitc.raipur.lakshmipur.gov.bd/pages/staff-profiles"
     },
     "ftec-faridpur": {
-      "status": "SSLError",
-      "url": "https://ftec.faridpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='ftec.faridpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://ftec.faridpur.gov.bd/pages/staff-profiles"
     },
     "marine": {
       "status": "ok",
@@ -126,104 +114,84 @@
       "url": "https://mfsmu.fisheries.gov.bd/pages/staff-profiles"
     },
     "dist-0": {
-      "status": "SSLError",
-      "url": "http://fisheries.dhaka.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.dhaka.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.dhaka.gov.bd/pages/staff-profiles"
     },
     "dist-1": {
-      "status": "SSLError",
-      "url": "http://fisheries.madaripur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.madaripur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.madaripur.gov.bd/pages/staff-profiles"
     },
     "dist-2": {
-      "status": "SSLError",
-      "url": "http://fisheries.gazipur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.gazipur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.gazipur.gov.bd/pages/staff-profiles"
     },
     "dist-3": {
-      "status": "SSLError",
-      "url": "http://fisheries.manikganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.manikganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.manikganj.gov.bd/pages/staff-profiles"
     },
     "dist-4": {
-      "status": "SSLError",
-      "url": "http://fisheries.narayanganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.narayanganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.narayanganj.gov.bd/pages/staff-profiles"
     },
     "dist-5": {
-      "status": "SSLError",
-      "url": "http://fisheries.tangail.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.tangail.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.tangail.gov.bd/pages/staff-profiles"
     },
     "dist-6": {
-      "status": "SSLError",
-      "url": "http://fisheries.faridpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.faridpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.faridpur.gov.bd/pages/staff-profiles"
     },
     "dist-7": {
-      "status": "SSLError",
-      "url": "http://fisheries.kishoreganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.kishoreganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.kishoreganj.gov.bd/pages/staff-profiles"
     },
     "dist-8": {
-      "status": "SSLError",
-      "url": "http://fisheries.munshiganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.munshiganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.munshiganj.gov.bd/pages/staff-profiles"
     },
     "dist-9": {
-      "status": "SSLError",
-      "url": "http://fisheries.gopalganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.gopalganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.gopalganj.gov.bd/pages/staff-profiles"
     },
     "dist-10": {
-      "status": "SSLError",
-      "url": "http://fisheries.shariatpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.shariatpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.shariatpur.gov.bd/pages/staff-profiles"
     },
     "dist-11": {
-      "status": "SSLError",
-      "url": "http://fisheries.narsingdi.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.narsingdi.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.narsingdi.gov.bd/pages/staff-profiles"
     },
     "dist-12": {
-      "status": "SSLError",
-      "url": "http://fisheries.rajbari.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.rajbari.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.rajbari.gov.bd/pages/staff-profiles"
     },
     "dist-13": {
-      "status": "SSLError",
-      "url": "http://fisheries.chandpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.chandpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.chandpur.gov.bd/pages/staff-profiles"
     },
     "dist-14": {
-      "status": "SSLError",
-      "url": "http://fisheries.noakhali.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.noakhali.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.noakhali.gov.bd/pages/staff-profiles"
     },
     "dist-15": {
-      "status": "SSLError",
-      "url": "http://fisheries.feni.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.feni.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.feni.gov.bd/pages/staff-profiles"
     },
     "dist-16": {
-      "status": "SSLError",
-      "url": "http://fisheries.khagrachhari.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.khagrachhari.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.khagrachhari.gov.bd/pages/staff-profiles"
     },
     "dist-17": {
-      "status": "SSLError",
-      "url": "http://fisheries.coxsbazar.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.coxsbazar.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.coxsbazar.gov.bd/pages/staff-profiles"
     },
     "dist-18": {
-      "status": "SSLError",
-      "url": "http://fisheries.rangamati.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.rangamati.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.rangamati.gov.bd/pages/staff-profiles"
     },
     "dist-19": {
-      "status": "SSLError",
-      "url": "http://fisheries.brahmanbaria.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.brahmanbaria.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.brahmanbaria.gov.bd/pages/staff-profiles"
     },
     "dist-20": {
       "status": "ConnectionError",
@@ -231,108 +199,89 @@
       "error": "HTTPConnectionPool(host='fisheries.chittagong.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by NewConnectionError(\"HTTPConnection(host='fisheries.chittagong.gov.bd', port=80): Failed to establish a new connection: [Errno 111] Connection refused\"))"
     },
     "dist-21": {
-      "status": "SSLError",
-      "url": "http://fisheries.bandarban.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.bandarban.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.bandarban.gov.bd/pages/staff-profiles"
     },
     "dist-22": {
-      "status": "SSLError",
-      "url": "http://fisheries.lakshmipur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.lakshmipur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.lakshmipur.gov.bd/pages/staff-profiles"
     },
     "dist-23": {
-      "status": "SSLError",
-      "url": "http://fisheries.comilla.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.comilla.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.comilla.gov.bd/pages/staff-profiles"
     },
     "dist-24": {
       "status": "ok",
       "url": "https://fisheries.khulna.gov.bd/pages/staff-profiles"
     },
     "dist-25": {
-      "status": "SSLError",
-      "url": "http://fisheries.satkhira.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.satkhira.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.satkhira.gov.bd/pages/staff-profiles"
     },
     "dist-26": {
-      "status": "SSLError",
-      "url": "http://fisheries.bagerhat.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.bagerhat.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.bagerhat.gov.bd/pages/staff-profiles"
     },
     "dist-27": {
-      "status": "SSLError",
-      "url": "http://fisheries.jessore.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.jessore.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.jessore.gov.bd/pages/staff-profiles"
     },
     "dist-28": {
-      "status": "SSLError",
-      "url": "http://fisheries.narail.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.narail.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.narail.gov.bd/pages/staff-profiles"
     },
     "dist-29": {
-      "status": "SSLError",
-      "url": "http://fisheries.magura.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.magura.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.magura.gov.bd/pages/staff-profiles"
     },
     "dist-30": {
-      "status": "SSLError",
-      "url": "http://fisheries.jhenaidah.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.jhenaidah.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.jhenaidah.gov.bd/pages/staff-profiles"
     },
     "dist-31": {
-      "status": "SSLError",
-      "url": "http://fisheries.kushtia.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.kushtia.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.kushtia.gov.bd/pages/staff-profiles"
     },
     "dist-32": {
-      "status": "SSLError",
-      "url": "http://fisheries.meherpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.meherpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.meherpur.gov.bd/pages/staff-profiles"
     },
     "dist-33": {
-      "status": "SSLError",
-      "url": "http://fisheries.chuadanga.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.chuadanga.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.chuadanga.gov.bd/pages/staff-profiles"
     },
     "dist-34": {
       "status": "ConnectTimeout",
       "url": "http://fisheries.rajshahi.gov.bd/pages/staff-profiles",
-      "error": "HTTPConnectionPool(host='fisheries.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.rajshahi.gov.bd', port=80) at 0x7804aca91cd0>, 'Connection to fisheries.rajshahi.gov.bd timed out. (connect timeout=12)'))"
+      "error": "HTTPConnectionPool(host='fisheries.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.rajshahi.gov.bd', port=80) at 0x79490c770800>, 'Connection to fisheries.rajshahi.gov.bd timed out. (connect timeout=12)'))"
     },
     "dist-35": {
-      "status": "SSLError",
-      "url": "http://fisheries.chapainawabganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.chapainawabganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.chapainawabganj.gov.bd/pages/staff-profiles"
     },
     "dist-36": {
-      "status": "SSLError",
-      "url": "http://fisheries.natore.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.natore.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.natore.gov.bd/pages/staff-profiles"
     },
     "dist-37": {
-      "status": "SSLError",
-      "url": "http://fisheries.naogaon.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.naogaon.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.naogaon.gov.bd/pages/staff-profiles"
     },
     "dist-38": {
-      "status": "SSLError",
-      "url": "http://fisheries.pabna.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.pabna.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.pabna.gov.bd/pages/staff-profiles"
     },
     "dist-39": {
-      "status": "SSLError",
-      "url": "http://fisheries.sirajganj.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.sirajganj.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.sirajganj.gov.bd/pages/staff-profiles"
     },
     "dist-40": {
-      "status": "SSLError",
-      "url": "http://fisheries.bogra.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.bogra.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.bogra.gov.bd/pages/staff-profiles"
     },
     "dist-41": {
-      "status": "SSLError",
-      "url": "http://fisheries.joypurhat.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.joypurhat.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.joypurhat.gov.bd/pages/staff-profiles"
     },
     "dist-42": {
       "status": "ok",
@@ -367,54 +316,44 @@
       "url": "https://fisheries.rangpur.gov.bd/pages/staff-profiles"
     },
     "dist-50": {
-      "status": "SSLError",
-      "url": "http://fisheries.bhola.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.bhola.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.bhola.gov.bd/pages/staff-profiles"
     },
     "dist-51": {
-      "status": "SSLError",
-      "url": "http://fisheries.barguna.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.barguna.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.barguna.gov.bd/pages/staff-profiles"
     },
     "dist-52": {
-      "status": "SSLError",
-      "url": "http://fisheries.barisal.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.barisal.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.barisal.gov.bd/pages/staff-profiles"
     },
     "dist-53": {
-      "status": "SSLError",
-      "url": "http://fisheries.jhalakathi.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.jhalakathi.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.jhalakathi.gov.bd/pages/staff-profiles"
     },
     "dist-54": {
-      "status": "SSLError",
-      "url": "http://fisheries.patuakhali.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.patuakhali.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.patuakhali.gov.bd/pages/staff-profiles"
     },
     "dist-55": {
-      "status": "SSLError",
-      "url": "http://fisheries.pirojpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.pirojpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.pirojpur.gov.bd/pages/staff-profiles"
     },
     "dist-56": {
-      "status": "SSLError",
-      "url": "http://fisheries.mymensingh.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.mymensingh.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.mymensingh.gov.bd/pages/staff-profiles"
     },
     "dist-57": {
-      "status": "SSLError",
-      "url": "http://fisheries.netrokona.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.netrokona.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.netrokona.gov.bd/pages/staff-profiles"
     },
     "dist-58": {
-      "status": "SSLError",
-      "url": "http://fisheries.jamalpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.jamalpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.jamalpur.gov.bd/pages/staff-profiles"
     },
     "dist-59": {
-      "status": "SSLError",
-      "url": "http://fisheries.sherpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fisheries.sherpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fisheries.sherpur.gov.bd/pages/staff-profiles"
     },
     "dist-60": {
       "status": "ok",
@@ -1325,7 +1264,7 @@
     "upz-235": {
       "status": "ConnectTimeout",
       "url": "http://fisheries.mohanpur.rajshahi.gov.bd/pages/staff-profiles",
-      "error": "HTTPConnectionPool(host='fisheries.mohanpur.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.mohanpur.rajshahi.gov.bd', port=80) at 0x7804b4351160>, 'Connection to fisheries.mohanpur.rajshahi.gov.bd timed out. (connect timeout=12)'))"
+      "error": "HTTPConnectionPool(host='fisheries.mohanpur.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.mohanpur.rajshahi.gov.bd', port=80) at 0x79490c135a00>, 'Connection to fisheries.mohanpur.rajshahi.gov.bd timed out. (connect timeout=12)'))"
     },
     "upz-236": {
       "status": "ok",
@@ -1836,9 +1775,8 @@
       "url": "https://fisheries.babuganj.barisal.gov.bd/pages/staff-profiles"
     },
     "upz-372": {
-      "status": "SSLError",
-      "url": "http://muladi.barisal.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='muladi.barisal.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://muladi.barisal.gov.bd/pages/staff-profiles"
     },
     "upz-373": {
       "status": "no_official_url"
@@ -2335,9 +2273,8 @@
       "url": "https://fsmf.sadar.faridpur.gov.bd/pages/staff-profiles"
     },
     "farm-14": {
-      "status": "SSLError",
-      "url": "https://ftec.faridpur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='ftec.faridpur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://ftec.faridpur.gov.bd/pages/staff-profiles"
     },
     "farm-15": {
       "status": "ok",
@@ -2354,9 +2291,8 @@
       "status": "no_official_url"
     },
     "farm-20": {
-      "status": "SSLError",
-      "url": "https://fmo.gazipur.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fmo.gazipur.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fmo.gazipur.gov.bd/pages/staff-profiles"
     },
     "farm-21": {
       "status": "ok",
@@ -2401,9 +2337,9 @@
       "url": "https://fsmf.melandah.jamalpur.gov.bd/pages/staff-profiles"
     },
     "farm-34": {
-      "status": "SSLError",
+      "status": "HTTPError",
       "url": "https://fsmf.rajshahi.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fsmf.rajshahi.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "error": "410 Client Error: Gone for url: https://fsmf.rajshahi.gov.bd/pages/staff-profiles"
     },
     "farm-35": {
       "status": "ok",
@@ -2429,9 +2365,8 @@
       "status": "no_official_url"
     },
     "farm-43": {
-      "status": "SSLError",
-      "url": "https://fmo.bogra.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fmo.bogra.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "no_employee_rows_found",
+      "url": "https://fmo.bogra.gov.bd/pages/staff-profiles"
     },
     "farm-44": {
       "status": "ok",
@@ -2490,9 +2425,8 @@
       "url": "https://fsmf.meherpursadar.meherpur.gov.bd/pages/staff-profiles"
     },
     "farm-62": {
-      "status": "SSLError",
-      "url": "https://fspf.jhenaidah.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fspf.jhenaidah.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fspf.jhenaidah.gov.bd/pages/staff-profiles"
     },
     "farm-63": {
       "status": "ok",
@@ -2507,18 +2441,16 @@
       "url": "https://fsmf.debhata.satkhira.gov.bd/pages/staff-profiles"
     },
     "farm-67": {
-      "status": "SSLError",
-      "url": "https://scdf.satkhira.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='scdf.satkhira.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://scdf.satkhira.gov.bd/pages/staff-profiles"
     },
     "farm-68": {
       "status": "ok",
       "url": "https://hofisheries.kaliganj.satkhira.gov.bd/pages/staff-profiles"
     },
     "farm-70": {
-      "status": "SSLError",
-      "url": "https://fsmf.bagerhat.gov.bd/pages/staff-profiles",
-      "error": "HTTPSConnectionPool(host='fsmf.bagerhat.gov.bd', port=443): Max retries exceeded with url: /pages/staff-profiles (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))"
+      "status": "ok",
+      "url": "https://fsmf.bagerhat.gov.bd/pages/staff-profiles"
     },
     "farm-71": {
       "status": "ok",
