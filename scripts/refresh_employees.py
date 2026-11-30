@@ -313,6 +313,8 @@ def main():
                 old = matches[0]
 
             photo = old.get("photo", "") if old else ""
+            if photo and photo.startswith("/photos/") and not (ROOT / "public" / photo.lstrip("/")).is_file():
+                photo = ""
             if not photo:
                 photo_url = person.get("_photo_url") or profile_photo(person.get("_profile_url", ""))
                 photo = save_photo(photo_url)
