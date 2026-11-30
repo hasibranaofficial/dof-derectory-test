@@ -15,8 +15,8 @@ function localPhotoFor(slug: string, person: { name?: string; designation?: stri
 
 function safeSourcePhoto(value?: string | null): string | null {
   if (!value) return null;
-  if (/^https?:\\/\\//i.test(value)) {
-    if (/\\.supabase\\.co\\/storage\\/v1\\/object\\//i.test(value)) return null;
+  if (/^https?:\/\//i.test(value)) {
+    if (/\.supabase\.co\/storage\/v1\/object\//i.test(value)) return null;
     return value;
   }
   return value.startsWith("/") ? SITE_BASE + value : null;
