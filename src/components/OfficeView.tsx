@@ -38,8 +38,28 @@ export default async function OfficeView({ office, people, employees = [] }: { o
         <section className="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
           <h1 className="text-2xl font-bold leading-snug text-emerald-950">{office.category === "farms" ? farmNameBn(office.name) : office.name}</h1>
           {office.nameEn && office.category !== "farms" && <p className="text-sm text-slate-500">{office.nameEn}</p>}
-          <div className="mt-2">
-            <OfficeUrl url={office.url} className="!text-base" />
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            {office.url && <OfficeUrl url={office.url} className="!text-base" />}
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([
+                office.category === "farms" ? farmNameBn(office.name) : office.name,
+                office.address,
+                office.upazila,
+                office.district,
+                office.division,
+                "বাংলাদেশ",
+              ].filter(Boolean).filter((value, index, all) => all.indexOf(value) === index).join(", "))}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`গুগল ম্যাপে ${office.name} এর অবস্থান দেখুন`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-100"
+            >
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              লোকেশন দেখুন
+            </a>
           </div>
           <dl className="mt-3 flex flex-wrap gap-x-8 gap-y-1 text-sm text-slate-700">
             {office.address && (
