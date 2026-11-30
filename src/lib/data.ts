@@ -87,7 +87,13 @@ export async function getCounts() {
 }
 export async function getOfficesByCategory(category: string) {
   return offices.filter(o => o.category === category).sort((a,b) => a.sort-b.sort)
-    .map(office => ({ office, officerCount: officers.filter(p => p.officeId === office.id).length }));
+    .map(office => ({
+      office,
+      officerCount: officers.filter(p => p.officeId === office.id).length,
+      staffCount:
+        officers.filter(p => p.officeId === office.id).length +
+        employees.filter(p => p.officeId === office.id).length,
+    }));
 }
 export async function getOfficeBySlug(slug: string) {
   const office = offices.find(o => o.slug === slug);
