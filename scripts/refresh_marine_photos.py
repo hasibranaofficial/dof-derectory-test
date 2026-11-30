@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Repair missing locally mirrored portraits for the two marine fisheries offices."""
+# Trigger the targeted workflow after every intentional repair-code change.
 from __future__ import annotations
 import json, sys
 from pathlib import Path
