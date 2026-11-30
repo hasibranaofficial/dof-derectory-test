@@ -2,6 +2,7 @@ import { farmNameBn } from "@/lib/farm-name";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { groupBy, OfficeCard } from "@/components/ui";
+import DistrictExplorer from "@/components/DistrictExplorer";
 import { CATEGORIES, categoryBySlug, getOfficesByCategory } from "@/lib/data";
 
 export const dynamicParams = false;
@@ -27,54 +28,25 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
     const districts = rows.filter((r) => r.office.kind === "district");
     const upazilas = rows.filter((r) => r.office.kind === "upazila");
     const upByDist = new Map<string, typeof upazilas>();
-    for (const u of upazilas) {
-      const k = u.office.district ?? "";
-      if (!upByDist.has(k)) upByDist.set(k, []);
-      upByDist.get(k)!.push(u);
+    for (const item of upazilas) {
+      const key = item.office.district ?? "";
+      if (!upByDist.has(key)) upByDist.set(key, []);
+      upByDist.get(key)!.push(item);
     }
-    const byDiv = groupBy(districts, (r) => r.office.division ?? "অন্যান্য").sort((a, b) => divRank(a[0]) - divRank(b[0]));
-    body = byDiv.map(([div, list]) => (
-      <section key={div} className="district-division">
-        {div !== "অন্যান্য" && (
-          <h2 className="district-division-heading">
-            <span>{div} বিভাগ</span>
-            <span className="district-division-count">{list.length} জেলা</span>
-          </h2>
-        )}
-        <div className="district-grid">
-          {list.map(({ office, officerCount }) => {
-            const ups = upByDist.get(office.district ?? "") ?? [];
-            return (
-              <article key={office.id} className="district-card">
-                <div className="district-card-top">
-                  <Link href={`/office/${office.slug}`} className="district-card-title">
-                    {office.name}
-                  </Link>
-                  <span className="district-staff-count">{officerCount} জন</span>
-                </div>
-                <p className="district-card-caption">জেলা মৎস্য দপ্তর · কর্মকর্তা</p>
-                {ups.length > 0 && (
-                  <details className="district-upazila-details">
-                    <summary>
-                      <span>উপজেলা মৎস্য কার্যালয়</span>
-                      <span className="district-upazila-count">{ups.length}টি</span>
-                      <span className="district-summary-chevron">›</span>
-                    </summary>
-                    <ul className="district-upazila-list">
-                      {ups.map(({ office: u }) => (
-                        <li key={u.id}>
-                          <Link href={`/office/${u.slug}`}>{u.upazila || u.name}</Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </section>
-    ));
+    const divisions = groupBy(districts, (r) => r.office.division ?? "অন্যান্য")
+      .map(([name, list]) => ({
+        name,
+        districts: list.map(({ office }) => ({
+          slug: office.slug,
+          name: office.name,
+          upazilas: (upByDist.get(office.district ?? "") ?? []).map(({ office: upazila }) => ({
+            slug: upazila.slug,
+            name: upazila.upazila || upazila.name,
+          })),
+        })),
+      }))
+      .sort((a, b) => divRank(a.name === "অন্যান্য" ? null : a.name) - divRank(b.name === "অন্যান্য" ? null : b.name));
+    body = <DistrictExplorer divisions={divisions} />;
   } else if (slug === "farms") {
     const byDiv = groupBy(rows, (r) => r.office.division ?? "অন্যান্য").sort((a, b) => divRank(a[0]) - divRank(b[0]));
     body = byDiv.map(([div, list]) => (
