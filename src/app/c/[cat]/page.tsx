@@ -18,12 +18,12 @@ const divRank = (d: string | null) => {
 const cleanDistrictName = (value: string | null | undefined) =>
   (value ?? "")
     .normalize("NFKC")
-    .replace(/^\\s*(?:জেলা\\s*)?মৎস্য\\s*কর্মকর্তা(?:র)?\\s*(?:কার্যাল[য়য়]|অফিস)\\s*[,ঃ:\\-]?\\s*/u, "")
-    .replace(/জেলা\\s*মৎস্য\\s*কর্মকর্তার?\\s*(?:কার্যাল[য়য়]|অফিস)/gu, "")
-    .replace(/মৎস্য\\s*কর্মকর্তার?\\s*(?:কার্যাল[য়য়]|অফিস)/gu, "")
+    .replace(/^\s*(?:জেলা\s*)?মৎস্য\s*কর্মকর্তা(?:র)?\s*(?:কার্যাল[য়য়]|অফিস)\s*[,ঃ:\-]?\s*/u, "")
+    .replace(/জেলা\s*মৎস্য\s*কর্মকর্তার?\s*(?:কার্যাল[য়য়]|অফিস)/gu, "")
+    .replace(/মৎস্য\s*কর্মকর্তার?\s*(?:কার্যাল[য়য়]|অফিস)/gu, "")
     .replace(/[।,،;:：-]/g, " ")
-    .replace(/\\s+/gu, " ")
-    .replace(/^জেলা\\s*/u, "")
+    .replace(/\s+/gu, " ")
+    .replace(/^জেলা\s*/u, "")
     .trim();
 
 const districtNameForOffice = (office: { district?: string | null; name: string }) => {
@@ -36,8 +36,8 @@ const districtNameForOffice = (office: { district?: string | null; name: string 
 const districtKey = (value: string | null | undefined) =>
   cleanDistrictName(value)
     .replace(/জেলা/gu, "")
-    .replace(/\\s+/gu, "")
-    .replace(/[।,،;:：.\\-]/g, "")
+    .replace(/\s+/gu, "")
+    .replace(/[।,،;:：.\-]/g, "")
     .replace(/[ণন]/g, "ন")
     .replace(/[ড়ড়]/g, "র")
     .replace(/[য়য়]/g, "য়")
