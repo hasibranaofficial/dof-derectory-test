@@ -18,16 +18,16 @@ const divRank = (d: string | null) => {
 const cleanDistrictName = (value: string | null | undefined) =>
   (value ?? "")
     .normalize("NFKC")
-    .replace(/জেলা\\s*মৎস্য\\s*কর্মকর্তার?\\s*কার্যালয়/gu, "")
-    .replace(/জেলা\\s*মৎস্য\\s*অফিস/gu, "")
-    .replace(/মৎস্য\\s*কর্মকর্তার?\\s*কার্যালয়/gu, "")
+    .replace(/জেলা\s*মৎস্য\s*কর্মকর্তার?\s*কার্যালয়/gu, "")
+    .replace(/জেলা\s*মৎস্য\s*অফিস/gu, "")
+    .replace(/মৎস্য\s*কর্মকর্তার?\s*কার্যালয়/gu, "")
     .replace(/[।,;:：-]/g, " ")
-    .replace(/\\s+/gu, " ")
+    .replace(/\s+/gu, " ")
     .trim();
 
 const districtKey = (value: string | null | undefined) =>
   cleanDistrictName(value)
-    .replace(/\\s+/gu, "")
+    .replace(/\s+/gu, "")
     .replace(/[।,;:：,.-]/g, "")
     .replace(/ণ/g, "ন")
     .replace(/ড়/g, "র")
