@@ -56,7 +56,25 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -m "Daily official directory refresh [skip ci]"
-            git push
+            pushed=false
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "::error::Refresh data conflicts with a newer main-branch update; refusing to overwrite newer data."
+                exit 1
+              fi
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              echo "Push attempt $attempt was rejected; retrying after fetching latest main."
+              sleep $((attempt * 3))
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "::error::Could not publish refreshed data after five safe attempts."
+              exit 1
+            fi
           fi
       - name: Setup Node
         uses: actions/setup-node@v4
