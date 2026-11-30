@@ -7,10 +7,16 @@ import localPhotoMap from "../../data/photo-local-map.json";
 const localOfficerPhotoMap = localPhotoMap as Record<string, Record<string, string>>;
 const SITE_BASE = "/dof-derectory-test";
 
+function localPhotoFor(slug: string, person: { name?: string; designation?: string }) {
+  const key = `${person.name ?? ""}|||${person.designation ?? ""}`;
+  const path = localOfficerPhotoMap[slug]?.[key];
+  return path ? SITE_BASE + path : null;
+}
+
 function safeSourcePhoto(value?: string | null): string | null {
   if (!value) return null;
-  if (/^https?:\/\//i.test(value)) {
-    if (/\.supabase\.co\/storage\/v1\/object\//i.test(value)) return null;
+  if (/^https?:\\/\\//i.test(value)) {
+    if (/\\.supabase\\.co\\/storage\\/v1\\/object\\//i.test(value)) return null;
     return value;
   }
   return value.startsWith("/") ? SITE_BASE + value : null;
@@ -46,9 +52,7 @@ const officers: Officer[] = records.flatMap((o, i) => (o.officers ?? []).map((p,
   name: p.name ?? "", cadreId: (p as SeedOfficer & { cadre_id?: string }).cadre_id ?? null, designation: p.designation ?? "", email: p.email ?? null,
   phone: p.phone ?? null, mobile: p.mobile ?? null, room: p.room ?? null,
   fax: p.fax ?? null, bcs: p.bcs ?? null, joined: p.joined ?? null,
-  photo: localOfficerPhotoMap[o.slug]?.[`${p.name ?? ""}|||${p.designation ?? ""}`]
-    ? SITE_BASE + localOfficerPhotoMap[o.slug][`${p.name ?? ""}|||${p.designation ?? ""}`]
-    : safeSourcePhoto(p.photo),
+  photo: localPhotoFor(o.slug, p) ?? safeSourcePhoto(p.photo),
   fallbackPhoto: safeSourcePhoto(p.photo),
 })));
 const employees: Officer[] = records.flatMap((o, i) => (o.employees ?? []).map((p, j) => ({
@@ -56,7 +60,7 @@ const employees: Officer[] = records.flatMap((o, i) => (o.employees ?? []).map((
   name: p.name ?? "", designation: p.designation ?? "", email: p.email ?? null,
   phone: p.phone ?? null, mobile: p.mobile ?? null, room: p.room ?? null,
   fax: p.fax ?? null, bcs: p.bcs ?? null, joined: p.joined ?? null,
-  photo: safeSourcePhoto(p.photo),
+  photo: localPhotoFor(o.slug, p) ?? safeSourcePhoto(p.photo),
   fallbackPhoto: safeSourcePhoto(p.photo),
 })));
 function officersId(officeIndex: number, officerIndex: number) {
