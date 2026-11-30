@@ -4,9 +4,9 @@
   "offices_with_employees": 537,
   "offices_with_errors": 130,
   "rows_found": 1589,
-  "new_employees": 354,
-  "updated_employees": 18,
-  "photos_saved": 352,
+  "new_employees": 0,
+  "updated_employees": 21,
+  "photos_saved": 0,
   "sources": {
     "hq": {
       "status": "no_employee_rows_found",
@@ -253,7 +253,7 @@
     "dist-34": {
       "status": "ConnectTimeout",
       "url": "http://fisheries.rajshahi.gov.bd/pages/staff-profiles",
-      "error": "HTTPConnectionPool(host='fisheries.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.rajshahi.gov.bd', port=80) at 0x79490c770800>, 'Connection to fisheries.rajshahi.gov.bd timed out. (connect timeout=12)'))"
+      "error": "HTTPConnectionPool(host='fisheries.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.rajshahi.gov.bd', port=80) at 0x7f5904403a10>, 'Connection to fisheries.rajshahi.gov.bd timed out. (connect timeout=12)'))"
     },
     "dist-35": {
       "status": "ok",
@@ -1264,7 +1264,7 @@
     "upz-235": {
       "status": "ConnectTimeout",
       "url": "http://fisheries.mohanpur.rajshahi.gov.bd/pages/staff-profiles",
-      "error": "HTTPConnectionPool(host='fisheries.mohanpur.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.mohanpur.rajshahi.gov.bd', port=80) at 0x79490c135a00>, 'Connection to fisheries.mohanpur.rajshahi.gov.bd timed out. (connect timeout=12)'))"
+      "error": "HTTPConnectionPool(host='fisheries.mohanpur.rajshahi.gov.bd', port=80): Max retries exceeded with url: /pages/staff-profiles (Caused by ConnectTimeoutError(<HTTPConnection(host='fisheries.mohanpur.rajshahi.gov.bd', port=80) at 0x7f590c1b12e0>, 'Connection to fisheries.mohanpur.rajshahi.gov.bd timed out. (connect timeout=12)'))"
     },
     "upz-236": {
       "status": "ok",
