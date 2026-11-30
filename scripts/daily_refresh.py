@@ -464,3 +464,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# [refresh-photos] Run the updated official-source extraction across the TEST directory.
