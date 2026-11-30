@@ -1,20 +1,20 @@
 {
-  "started_at": "2026-11-28T08:27:54.724931+00:00",
-  "finished_at": "2026-11-28T08:39:22.320020+00:00",
+  "started_at": "2026-11-30T16:25:40.027013+00:00",
+  "finished_at": "2026-11-30T17:02:04.508039+00:00",
   "timezone": "UTC",
   "offices_in_dataset": 703,
   "sources_scanned": 580,
-  "sources_with_staff_tables": 0,
-  "new_officers": 0,
-  "updated_officer_records": 0,
-  "changed_fields": 0,
-  "photo_urls_found": 0,
-  "photos_saved": 0,
+  "sources_with_staff_tables": 435,
+  "new_officers": 3602,
+  "updated_officer_records": 776,
+  "changed_fields": 4844,
+  "photo_urls_found": 1241,
+  "photos_saved": 1230,
   "supabase_photo_uploads": 0,
   "supabase_photo_failures": 0,
-  "supabase_photo_sync_enabled": true,
-  "photo_files_on_disk": 147,
-  "failed_sources": 570,
+  "supabase_photo_sync_enabled": false,
+  "photo_files_on_disk": 2782,
+  "failed_sources": 114,
   "failures_sample": [
     {
       "slug": "div-dhaka",
@@ -23,137 +23,157 @@
     },
     {
       "slug": "hq",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "div-rajshahi",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "div-mymensingh",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "div-barishal",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "div-sylhet",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "div-chattogram",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "div-khulna",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
-      "slug": "div-rangpur",
-      "status": "ConnectTimeout",
+      "slug": "div-mymensingh",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "div-chattogram",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "div-rajshahi",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "div-barishal",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "fdi-chandpur",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "fdi-sirajganj",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "fdi-gopalganj",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "fdi-kishoreganj",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "fti-chandpur",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "fitc-raipur",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "ftc-kotchandpur",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "ftec-faridpur",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-0",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-1",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-3",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-2",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-5",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-4",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-3",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-5",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-6",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-7",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-8",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-9",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-10",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-11",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-13",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-12",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-14",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-15",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-16",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-17",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-18",
+      "status": "SSLError",
       "http": 0
     },
     {
@@ -162,108 +182,103 @@
       "http": 0
     },
     {
-      "slug": "dist-11",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-12",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-13",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-14",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-16",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-17",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-15",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-18",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
       "slug": "dist-19",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-21",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-22",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-23",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-25",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-28",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-26",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-25",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-27",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-28",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-29",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-30",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-31",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-32",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-33",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-35",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-36",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-37",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-38",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-39",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-40",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "dist-41",
+      "status": "SSLError",
       "http": 0
     },
     {
@@ -272,173 +287,53 @@
       "http": 0
     },
     {
-      "slug": "dist-35",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-36",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-37",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-39",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-38",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-40",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-41",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-42",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-43",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-45",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-46",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-47",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-48",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-49",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-44",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
       "slug": "dist-50",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-51",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-52",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-53",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-54",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-55",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-56",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-57",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-58",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
       "slug": "dist-59",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-60",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-61",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-62",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "dist-63",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "upz-0",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "upz-1",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "upz-3",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "upz-2",
-      "status": "ConnectTimeout",
-      "http": 0
-    },
-    {
-      "slug": "upz-4",
-      "status": "ConnectTimeout",
+      "status": "SSLError",
       "http": 0
     },
     {
@@ -447,75 +342,180 @@
       "http": 0
     },
     {
-      "slug": "upz-5",
+      "slug": "upz-235",
       "status": "ConnectTimeout",
       "http": 0
     },
     {
-      "slug": "upz-6",
-      "status": "ConnectTimeout",
+      "slug": "upz-372",
+      "status": "SSLError",
       "http": 0
     },
     {
-      "slug": "upz-7",
-      "status": "ConnectTimeout",
+      "slug": "upz-476",
+      "status": "ConnectionError",
       "http": 0
     },
     {
-      "slug": "upz-8",
-      "status": "ConnectTimeout",
+      "slug": "farm-2",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-9",
-      "status": "ConnectTimeout",
+      "slug": "farm-3",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-10",
-      "status": "ConnectTimeout",
+      "slug": "farm-11",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-11",
-      "status": "ConnectTimeout",
+      "slug": "farm-14",
+      "status": "SSLError",
       "http": 0
     },
     {
-      "slug": "upz-12",
-      "status": "ConnectTimeout",
+      "slug": "farm-15",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-13",
-      "status": "ConnectTimeout",
+      "slug": "farm-20",
+      "status": "SSLError",
       "http": 0
     },
     {
-      "slug": "upz-17",
-      "status": "ConnectTimeout",
+      "slug": "farm-22",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-18",
-      "status": "ConnectTimeout",
+      "slug": "farm-24",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-19",
-      "status": "ConnectTimeout",
+      "slug": "farm-26",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-20",
-      "status": "ConnectTimeout",
+      "slug": "farm-27",
+      "status": "HTTPError",
       "http": 0
     },
     {
-      "slug": "upz-21",
-      "status": "ConnectTimeout",
+      "slug": "farm-29",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-30",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-34",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "farm-32",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-37",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-38",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-39",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-40",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-43",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "farm-44",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-49",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-51",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-53",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-56",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-57",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-58",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-62",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "farm-59",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-60",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-67",
+      "status": "SSLError",
+      "http": 0
+    },
+    {
+      "slug": "farm-63",
+      "status": "HTTPError",
+      "http": 0
+    },
+    {
+      "slug": "farm-64",
+      "status": "HTTPError",
       "http": 0
     }
   ],
-  "policy": "No existing officers deleted; updates matched by unique name within an office; ambiguous names skipped."
+  "policy": "Extracts staff tables, profile cards and JSON-LD; follows up to 40 same-host staff/profile links; existing records are retained; ambiguous names are skipped; source failures are reported for retry."
 }
