@@ -18,20 +18,29 @@ const divRank = (d: string | null) => {
 const cleanDistrictName = (value: string | null | undefined) =>
   (value ?? "")
     .normalize("NFKC")
-    .replace(/জেলা\s*মৎস্য\s*কর্মকর্তার?\s*কার্যালয়/gu, "")
-    .replace(/জেলা\s*মৎস্য\s*অফিস/gu, "")
-    .replace(/মৎস্য\s*কর্মকর্তার?\s*কার্যালয়/gu, "")
-    .replace(/[।,;:：-]/g, " ")
-    .replace(/\s+/gu, " ")
+    .replace(/^\\s*(?:জেলা\\s*)?মৎস্য\\s*কর্মকর্তা(?:র)?\\s*(?:কার্যাল[য়য়]|অফিস)\\s*[,ঃ:\\-]?\\s*/u, "")
+    .replace(/জেলা\\s*মৎস্য\\s*কর্মকর্তার?\\s*(?:কার্যাল[য়য়]|অফিস)/gu, "")
+    .replace(/মৎস্য\\s*কর্মকর্তার?\\s*(?:কার্যাল[য়য়]|অফিস)/gu, "")
+    .replace(/[।,،;:：-]/g, " ")
+    .replace(/\\s+/gu, " ")
+    .replace(/^জেলা\\s*/u, "")
     .trim();
+
+const districtNameForOffice = (office: { district?: string | null; name: string }) => {
+  const fromDistrict = cleanDistrictName(office.district);
+  if (fromDistrict && !/(মৎস্য|কর্মকর্তা|কার্যাল|অফিস)/u.test(fromDistrict)) return fromDistrict;
+  const parts = office.name.split(/[,،]/u).map((part) => part.trim()).filter(Boolean);
+  return cleanDistrictName(parts.at(-1) || office.name);
+};
 
 const districtKey = (value: string | null | undefined) =>
   cleanDistrictName(value)
     .replace(/জেলা/gu, "")
-    .replace(/\s+/gu, "")
-    .replace(/[।,;:：,.-]/g, "")
-    .replace(/ণ/g, "ন")
-    .replace(/ড়/g, "র")
+    .replace(/\\s+/gu, "")
+    .replace(/[।,،;:：.\\-]/g, "")
+    .replace(/[ণন]/g, "ন")
+    .replace(/[ড়ড়]/g, "র")
+    .replace(/[য়য়]/g, "য়")
     .toLowerCase();
 
 export default async function CategoryPage({ params }: { params: Promise<{ cat: string }> }) {
@@ -46,7 +55,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
     const upazilas = rows.filter((r) => r.office.kind === "upazila");
     const upByDist = new Map<string, typeof upazilas>();
     for (const item of upazilas) {
-      const key = districtKey(item.office.district);
+      const key = districtKey(districtNameForOffice(item.office));
       if (!upByDist.has(key)) upByDist.set(key, []);
       upByDist.get(key)!.push(item);
     }
@@ -55,8 +64,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
         name,
         districts: list.map(({ office }) => ({
           slug: office.slug,
-          name: cleanDistrictName(office.district || office.name) || cleanDistrictName(office.name),
-          upazilas: (upByDist.get(districtKey(office.district || office.name)) ?? []).map(({ office: upazila }) => ({
+          name: districtNameForOffice(office),
+          upazilas: (upByDist.get(districtKey(districtNameForOffice(office))) ?? []).map(({ office: upazila }) => ({
             slug: upazila.slug,
             name: upazila.upazila || cleanDistrictName(upazila.name),
           })),
