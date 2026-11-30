@@ -45,7 +45,7 @@ jobs:
       - name: Refresh official office data
         if: (github.event_name == 'schedule' && github.event.schedule == '15 18 * * *') || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-photos]'))
         run: python scripts/daily_refresh.py
-      - name: Refresh employee profiles for pilot offices
+      - name: Refresh employee profiles for all offices
         if: (github.event_name == 'schedule' && github.event.schedule == '15 18 * * *') || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-employees]'))
         run: python scripts/refresh_employees.py
       - name: Commit data refresh report
