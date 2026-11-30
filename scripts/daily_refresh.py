@@ -212,10 +212,52 @@ def extract_people(html, page_url):
                         found.append({"name":name,"designation":job,"email":clean(node.get("email")),"phone":clean(node.get("telephone")),"mobile":"","room":"","fax":"","bcs":"","photo_url":urljoin(page_url, clean(node.get("image"))) if node.get("image") else ""})
         except Exception:
             pass
+    # Officer detail pages often expose BCS batch as a label/value field,
+    # not as a column in the officers table. Read those fields separately.
+    labels = {}
+    for row in soup.find_all("tr"):
+        cells = [clean(c.get_text(" ", strip=True)) for c in row.find_all(["th", "td"], recursive=False)]
+        if len(cells) >= 2 and cells[0]:
+            labels[cells[0].lower().rstrip(" :：")] = cells[1]
+    for dt in soup.find_all("dt"):
+        dd = dt.find_next_sibling("dd")
+        if dd:
+            labels[clean(dt.get_text(" ", strip=True)).lower().rstrip(" :：")] = clean(dd.get_text(" ", strip=True))
+    for node in soup.select(".field-label, .control-label, label, .label"):
+        label = clean(node.get_text(" ", strip=True)).lower().rstrip(" :：")
+        sibling = node.find_next_sibling()
+        if label and sibling:
+            labels.setdefault(label, clean(sibling.get_text(" ", strip=True)))
+    page_text = soup.get_text("\\n", strip=True)
+    for line in page_text.splitlines():
+        match = re.match(r"\\s*(বিসিএস(?:ের)?(?:\\s*ক্যাডার)?\\s*(?:ব্যাচ|batch)|BCS\\s*(?:batch|cadre\\s*batch)|batch|ক্যাডার\\s*(?:আইডি|নং|নম্বর)|পরিচিতি\\s*(?:নং|নম্বর))\\s*[:：-]\\s*(.+?)\\s*$", clean(line), re.I)
+        if match:
+            labels[match.group(1).lower()] = match.group(2)
+    bcs_label = next(((k, v) for k, v in labels.items()
+                      if re.search(r"(বিসিএস|\\bBCS\\b|batch|ব্যাচ)", k, re.I)
+                      and not re.search(r"(আইডি|পরিচিতি|নং|নম্বর|id|number|no\\b)", k, re.I)), ("", ""))
+    profile_bcs = extract_bcs("BCS batch " + clean(bcs_label[1])) if bcs_label[1] else ""
+    if not profile_bcs and bcs_label[1]:
+        batch_match = re.search(r"([০-৯\\d]{1,3}\\s*(?:তম|th)?)", clean(bcs_label[1]), re.I)
+        profile_bcs = clean(batch_match.group(1)) if batch_match else ""
+    profile_cadre = next((v for k, v in labels.items()
+                          if re.search(r"(ক্যাডার.*(আইডি|নং|নম্বর)|পরিচিতি.*(নং|নম্বর)|cadre.*(id|no|number))", k, re.I)), "")
+    if not profile_cadre:
+        cadre_match = re.search(r"(?:ক্যাডার\\s*(?:আইডি|নং|নম্বর)|পরিচিতি\\s*(?:নং|নম্বর)|cadre\\s*(?:id|no|number))\\s*[:：#-]?\\s*([A-Za-z0-9০-৯/-]+)", page_text, re.I)
+        profile_cadre = clean(cadre_match.group(1)) if cadre_match else ""
+    profile_name = next((clean(node.get_text(" ", strip=True)) for node in soup.find_all(["h1", "h2", "h3"]) if is_probable_name(node.get_text(" ", strip=True))), "")
+    if not profile_name:
+        profile_name = next((v for k, v in labels.items() if re.fullmatch(r"নাম|name", k, re.I) and is_probable_name(v)), "")
+    profile_designation = next((v for k, v in labels.items() if re.search(r"(পদবি|পদবী|designation|পদ)", k, re.I) and is_probable_designation(v)), "")
+    if profile_name and (profile_bcs or profile_cadre):
+        found.append({"name": profile_name, "designation": profile_designation,
+                      "email": "", "phone": "", "mobile": "", "room": "", "fax": "",
+                      "bcs": profile_bcs, "cadre_id": profile_cadre, "photo_url": ""})
+
     unique = {}
     for person in found:
         key = (norm(person.get("name")), norm(person.get("designation")))
-        if key[0] and key[1]:
+        if key[0] and (key[1] or person.get("bcs") or person.get("cadre_id")):
             previous = unique.get(key, {})
             unique[key] = {k: (person.get(k) or previous.get(k) or "") for k in set(previous) | set(person)}
     return list(unique.values())
@@ -370,7 +412,7 @@ def main():
                             record_changed = True
                     if record_changed:
                         updated_records += 1
-                elif not candidates:
+                elif not candidates and person.get("designation"):
                     new_person = {
                         "branch": "",
                         "name": person["name"], "designation": person["designation"],
