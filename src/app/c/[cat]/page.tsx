@@ -15,8 +15,23 @@ const divRank = (d: string | null) => {
   const i = DIV_ORDER.indexOf(d ?? "");
   return i < 0 ? 99 : i;
 };
+const cleanDistrictName = (value: string | null | undefined) =>
+  (value ?? "")
+    .normalize("NFKC")
+    .replace(/জেলা\\s*মৎস্য\\s*কর্মকর্তার?\\s*কার্যালয়/gu, "")
+    .replace(/জেলা\\s*মৎস্য\\s*অফিস/gu, "")
+    .replace(/মৎস্য\\s*কর্মকর্তার?\\s*কার্যালয়/gu, "")
+    .replace(/[।,;:：-]/g, " ")
+    .replace(/\\s+/gu, " ")
+    .trim();
+
 const districtKey = (value: string | null | undefined) =>
-  (value ?? "").normalize("NFKC").replace(/\\s+/g, "").replace(/[।,.-]/g, "").replace(/ণ/g, "ন");
+  cleanDistrictName(value)
+    .replace(/\\s+/gu, "")
+    .replace(/[।,;:：,.-]/g, "")
+    .replace(/ণ/g, "ন")
+    .replace(/ড়/g, "র")
+    .toLowerCase();
 
 export default async function CategoryPage({ params }: { params: Promise<{ cat: string }> }) {
   const { cat: slug } = await params;
@@ -39,10 +54,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
         name,
         districts: list.map(({ office }) => ({
           slug: office.slug,
-          name: office.district || office.name,
+          name: cleanDistrictName(office.district || office.name) || cleanDistrictName(office.name),
           upazilas: (upByDist.get(districtKey(office.district)) ?? []).map(({ office: upazila }) => ({
             slug: upazila.slug,
-            name: upazila.upazila || upazila.name,
+            name: upazila.upazila || cleanDistrictName(upazila.name),
           })),
         })),
       }))
