@@ -43,7 +43,17 @@ export function OfficerCard({ p, office }: { p: Officer; office?: Office }) {
 export function OfficeCard({ office, count }: { office: Office; count?: number }) {
   return <div className="office-card rounded-xl border p-4">
     <Link href={"/office/" + office.slug} className="block"><h3 className="text-[15px] font-semibold leading-snug">{office.name}</h3>{office.nameEn && <p className="mt-0.5 text-xs text-slate-500">{office.nameEn}</p>}</Link>
-    <div className="mt-2 flex items-center justify-between text-xs text-slate-500"><span>{office.email ?? ""}</span>{typeof count === "number" && count > 0 && <span>{count} জন কর্মকর্তা</span>}</div>
+    <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+      <span>{office.email ?? ""}</span>
+      {typeof count === "number" && <span className="inline-flex items-center gap-1.5 font-medium text-emerald-800" aria-label={count + " জন কর্মকর্তা ও কর্মচারী"} title="মোট কর্মকর্তা ও কর্মচারী">
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        <span>{count.toLocaleString("bn-BD")} জন</span>
+      </span>}
+    </div>
   </div>;
 }
 export function Tabs({ active }: { active?: string }) {
