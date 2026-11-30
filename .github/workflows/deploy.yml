@@ -48,6 +48,9 @@ jobs:
       - name: Refresh employee profiles for all offices
         if: (github.event_name == 'schedule' && github.event.schedule == '15 18 * * *') || (github.event_name == 'workflow_dispatch' && inputs.refresh_data) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-employees]'))
         run: python scripts/refresh_employees.py
+      - name: Repair QAM Dhaka, Khulna and Chattogram officer portraits
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-qam-photos]')
+        run: python scripts/refresh_qam_photos.py
       - name: Repair portraits for the two marine offices
         if: github.event_name == 'push' && contains(github.event.head_commit.message, '[refresh-marine-photos]')
         run: python scripts/refresh_marine_photos.py
