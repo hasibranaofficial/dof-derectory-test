@@ -1,0 +1,27 @@
+{
+  "offices": {
+    "qam-dhaka": {
+      "status": "ok",
+      "images_on_source": 18,
+      "matched_and_saved": 9,
+      "download_failures": 0,
+      "officers_in_seed": 9
+    },
+    "qam-khulna": {
+      "status": "ok",
+      "images_on_source": 19,
+      "matched_and_saved": 11,
+      "download_failures": 0,
+      "officers_in_seed": 11
+    },
+    "qam-chattogram": {
+      "status": "ok",
+      "images_on_source": 14,
+      "matched_and_saved": 11,
+      "download_failures": 0,
+      "officers_in_seed": 11
+    }
+  },
+  "updated": 31,
+  "unmatched_images": 0
+}
