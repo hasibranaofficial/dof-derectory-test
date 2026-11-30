@@ -84,13 +84,20 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
           </h2>
         )}
         <div className="district-grid">
-          {list.map(({ office, officerCount }) => (
+          {list.map(({ office, staffCount }) => (
             <article key={office.id} className="district-card">
               <div className="district-card-top">
                 <Link href={`/office/${office.slug}`} className="district-card-title">
                   {farmNameBn(office.name)}
                 </Link>
-                <span className="district-staff-count">{officerCount} জন</span>
+                <span className="district-staff-count inline-flex items-center gap-1.5" title="মোট কর্মকর্তা ও কর্মচারী">
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                  {staffCount.toLocaleString("bn-BD")} জন
+                </span>
               </div>
               <p className="district-card-caption">
                 মৎস্য খামার{office.district ? ` · জেলা: ${office.district}` : ""}
@@ -103,8 +110,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
   } else {
     body = (
       <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-        {rows.map(({ office, officerCount }) => (
-          <OfficeCard key={office.id} office={office} count={officerCount} />
+        {rows.map(({ office, staffCount }) => (
+          <OfficeCard key={office.id} office={office} count={staffCount} />
         ))}
       </div>
     );
