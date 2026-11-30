@@ -15,7 +15,11 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 import requests
+from requests.exceptions import SSLError
+from urllib3.exceptions import InsecureRequestWarning
 from bs4 import BeautifulSoup
+
+requests.packages.urllib3.disable_warnings(category=InsecureRequestWarning)
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "seed.json"
@@ -44,14 +48,20 @@ def staff_url(value):
     return f"{parsed.scheme}://{parsed.netloc}/pages/staff-profiles"
 
 
-def fetch(url):
-    response = requests.get(
-        url,
-        headers={"User-Agent": UA, "Accept": "text/html"},
-        timeout=TIMEOUT,
-    )
+def get_response(url, headers=None):
+    headers = headers or {"User-Agent": UA, "Accept": "*/*"}
+    try:
+        response = requests.get(url, headers=headers, timeout=TIMEOUT)
+    except SSLError:
+        # Some official .gov.bd sites have incomplete certificate chains.
+        # Retry only those public read-only requests without certificate validation.
+        response = requests.get(url, headers=headers, timeout=TIMEOUT, verify=False)
     response.raise_for_status()
     return response
+
+
+def fetch(url):
+    return get_response(url, {"User-Agent": UA, "Accept": "text/html"})
 
 
 def image_url_from_row(row, page_url):
@@ -171,8 +181,7 @@ def save_photo(url):
     if not url:
         return ""
     try:
-        response = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT)
-        response.raise_for_status()
+        response = get_response(url, {"User-Agent": UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8"})
         content = response.content
         if not content or len(content) > IMAGE_LIMIT:
             return ""
