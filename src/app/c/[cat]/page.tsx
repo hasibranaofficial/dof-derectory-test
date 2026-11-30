@@ -11,11 +11,12 @@ export function generateStaticParams() {
 }
 
 const DIV_ORDER = ["ঢাকা", "চট্টগ্রাম", "খুলনা", "রাজশাহী", "রংপুর", "বরিশাল", "ময়মনসিংহ", "সিলেট"];
-
 const divRank = (d: string | null) => {
   const i = DIV_ORDER.indexOf(d ?? "");
   return i < 0 ? 99 : i;
 };
+const districtKey = (value: string | null | undefined) =>
+  (value ?? "").normalize("NFKC").replace(/\\s+/g, "").replace(/[।,.-]/g, "").replace(/ণ/g, "ন");
 
 export default async function CategoryPage({ params }: { params: Promise<{ cat: string }> }) {
   const { cat: slug } = await params;
@@ -29,7 +30,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
     const upazilas = rows.filter((r) => r.office.kind === "upazila");
     const upByDist = new Map<string, typeof upazilas>();
     for (const item of upazilas) {
-      const key = item.office.district ?? "";
+      const key = districtKey(item.office.district);
       if (!upByDist.has(key)) upByDist.set(key, []);
       upByDist.get(key)!.push(item);
     }
@@ -38,8 +39,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
         name,
         districts: list.map(({ office }) => ({
           slug: office.slug,
-          name: office.name,
-          upazilas: (upByDist.get(office.district ?? "") ?? []).map(({ office: upazila }) => ({
+          name: office.district || office.name,
+          upazilas: (upByDist.get(districtKey(office.district)) ?? []).map(({ office: upazila }) => ({
             slug: upazila.slug,
             name: upazila.upazila || upazila.name,
           })),
