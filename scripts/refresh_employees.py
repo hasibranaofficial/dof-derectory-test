@@ -95,7 +95,11 @@ def detail_url_from_row(row, page_url):
 def parse_page(html, page_url):
     soup = BeautifulSoup(html, "html.parser")
     people = []
+    name_header = re.compile(r"(নাম|name|কর্মচারী|কর্মকর্তা)", re.I)
+    role_header = re.compile(r"(পদবি|পদবী|পদ|designation|দায়িত্ব|দায়িত্ব)", re.I)
 
+    # Government portal pages most often expose staff in a table. Header
+    # synonyms vary between offices, so accept common Bengali/English forms.
     for table in soup.find_all("table"):
         rows = table.find_all("tr")
         headers = []
@@ -103,16 +107,18 @@ def parse_page(html, page_url):
         for row in rows:
             cells = row.find_all(["th", "td"], recursive=False)
             labels = [clean(cell.get_text(" ", strip=True)).lower() for cell in cells]
-            if any(re.search(r"(নাম|name)", label, re.I) for label in labels) and any(
-                re.search(r"(পদবি|designation)", label, re.I) for label in labels
+            if any(name_header.search(label) for label in labels) and any(
+                role_header.search(label) for label in labels
             ):
                 headers, header_row = labels, row
                 break
 
-        name_idx = next((i for i, h in enumerate(headers) if re.search(r"(নাম|name)", h, re.I)), 1)
-        designation_idx = next((i for i, h in enumerate(headers) if re.search(r"(পদবি|designation)", h, re.I)), 2)
+        if not headers:
+            continue
+        name_idx = next((i for i, h in enumerate(headers) if name_header.search(h)), 1)
+        designation_idx = next((i for i, h in enumerate(headers) if role_header.search(h)), 2)
         email_idx = next((i for i, h in enumerate(headers) if "ইমেইল" in h or "email" in h), None)
-        mobile_idx = next((i for i, h in enumerate(headers) if "মোবাইল" in h or "mobile" in h or "ফোন" in h), None)
+        mobile_idx = next((i for i, h in enumerate(headers) if any(x in h for x in ("মোবাইল", "mobile", "ফোন", "phone"))), None)
 
         for row in rows:
             if row is header_row:
@@ -124,7 +130,7 @@ def parse_page(html, page_url):
             name, designation = values[name_idx], values[designation_idx]
             if len(name) < 3 or len(designation) < 2:
                 continue
-            if re.search(r"^(নাম|name|পদবি|designation)$", name, re.I):
+            if name_header.fullmatch(name) or role_header.fullmatch(designation):
                 continue
             if not re.search(r"[\u0980-\u09ffA-Za-z]", name):
                 continue
@@ -133,22 +139,61 @@ def parse_page(html, page_url):
             email_match = re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", email_text)
             mobile_text = values[mobile_idx] if mobile_idx is not None and mobile_idx < len(values) else " ".join(values)
             phone_match = re.search(r"(?:\+?৮৮০|\+?880|0|০)[\d০-৯ +()-]{7,}", mobile_text)
-
             people.append({
-                "name": name,
-                "designation": designation,
+                "name": name, "designation": designation,
                 "email": email_match.group(0) if email_match else "",
                 "mobile": re.sub(r"[^\d০-৯+()-]", "", phone_match.group(0)) if phone_match else "",
-                "phone": "",
-                "room": "",
-                "fax": "",
-                "bcs": "",
-                "joined": "",
-                "branch": "",
-                "photo": "",
+                "phone": "", "room": "", "fax": "", "bcs": "", "joined": "",
+                "branch": "", "photo": "",
                 "_photo_url": image_url_from_row(row, page_url),
                 "_profile_url": detail_url_from_row(row, page_url),
             })
+
+    # Some newer portal themes render employee profiles as cards/list items,
+    # not tables. Parse only clearly labelled profile containers to avoid
+    # mistaking navigation links or unrelated page text for people.
+    if not people:
+        selectors = (
+            ".staff-profile", ".staff-item", ".employee-card", ".profile-card",
+            ".team-member", ".views-row", ".card", "article"
+        )
+        seen_nodes = set()
+        for selector in selectors:
+            for node in soup.select(selector):
+                if id(node) in seen_nodes:
+                    continue
+                seen_nodes.add(id(node))
+                text = clean(node.get_text(" ", strip=True))
+                if len(text) < 8:
+                    continue
+                heading = node.find(["h2", "h3", "h4", "h5", "strong"])
+                if not heading:
+                    continue
+                name = clean(heading.get_text(" ", strip=True))
+                if len(name) < 3 or len(name) > 100:
+                    continue
+                designation = ""
+                for child in node.find_all(["p", "span", "div", "small", "td", "label"]):
+                    value = clean(child.get_text(" ", strip=True))
+                    if value and role_header.search(value) and len(value) <= 140:
+                        designation = re.sub(r"^(পদবি|পদবী|পদ|designation|দায়িত্ব|দায়িত্ব)\s*[:：-]?\s*", "", value, flags=re.I).strip()
+                        break
+                if not designation:
+                    candidates = [clean(x.get_text(" ", strip=True)) for x in node.find_all(["p", "small"])]
+                    designation = next((x for x in candidates if 2 < len(x) < 100 and x != name), "")
+                if len(designation) < 2:
+                    continue
+                email_match = re.search(r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}", text)
+                phone_match = re.search(r"(?:\+?৮৮০|\+?880|0|০)[\d০-৯ +()-]{7,}", text)
+                people.append({
+                    "name": name, "designation": designation,
+                    "email": email_match.group(0) if email_match else "",
+                    "mobile": re.sub(r"[^\d০-৯+()-]", "", phone_match.group(0)) if phone_match else "",
+                    "phone": "", "room": "", "fax": "", "bcs": "", "joined": "",
+                    "branch": "", "photo": "",
+                    "_photo_url": image_url_from_row(node, page_url),
+                    "_profile_url": detail_url_from_row(node, page_url),
+                })
 
     unique = {}
     for person in people:
@@ -156,7 +201,6 @@ def parse_page(html, page_url):
         if key[0] and key[1]:
             unique[key] = person
     return list(unique.values())
-
 
 def profile_photo(profile_url):
     if not profile_url:
