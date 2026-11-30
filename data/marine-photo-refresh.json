@@ -1,0 +1,25 @@
+{
+  "offices": {
+    "marine": {
+      "officers_found": 1,
+      "officer_photos_updated": 0,
+      "employees_found": 5,
+      "employee_photos_updated": 0,
+      "officer_status": "ok",
+      "employee_status": "ok",
+      "officer_http": 200
+    },
+    "mfsmu": {
+      "officers_found": 0,
+      "officer_photos_updated": 0,
+      "employees_found": 0,
+      "employee_photos_updated": 0,
+      "officer_status": "no_confident_staff_table",
+      "employee_status": "no_employee_rows_found",
+      "officer_http": 200
+    }
+  },
+  "officers_updated": 0,
+  "employees_updated": 0,
+  "photos_saved": 0
+}
