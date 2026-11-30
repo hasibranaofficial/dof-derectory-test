@@ -27,6 +27,7 @@ const cleanDistrictName = (value: string | null | undefined) =>
 
 const districtKey = (value: string | null | undefined) =>
   cleanDistrictName(value)
+    .replace(/জেলা/gu, "")
     .replace(/\s+/gu, "")
     .replace(/[।,;:：,.-]/g, "")
     .replace(/ণ/g, "ন")
@@ -55,7 +56,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ cat: 
         districts: list.map(({ office }) => ({
           slug: office.slug,
           name: cleanDistrictName(office.district || office.name) || cleanDistrictName(office.name),
-          upazilas: (upByDist.get(districtKey(office.district)) ?? []).map(({ office: upazila }) => ({
+          upazilas: (upByDist.get(districtKey(office.district || office.name)) ?? []).map(({ office: upazila }) => ({
             slug: upazila.slug,
             name: upazila.upazila || cleanDistrictName(upazila.name),
           })),
