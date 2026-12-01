@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "seed.json"
 PHOTO_DIR = ROOT / "public" / "photos"
 REPORT = ROOT / "data" / "employee-refresh.json"
-UA = "DFD-Directory-Employee-Monitor/1.1 (+https://github.com/hasibranaofficial/dof-derectory-test)"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 TIMEOUT = 12
 MAX_WORKERS = 10
 IMAGE_LIMIT = 3 * 1024 * 1024
@@ -61,7 +61,31 @@ def get_response(url, headers=None):
 
 
 def fetch(url):
-    return get_response(url, {"User-Agent": UA, "Accept": "text/html"})
+    parsed = urlparse(url)
+    candidates = [url]
+    if parsed.scheme == "http":
+        candidates.append(url.replace("http://", "https://", 1))
+    if not url.endswith("/"):
+        candidates.extend([candidate + "/" for candidate in list(candidates)])
+    last_error = None
+    for candidate in dict.fromkeys(candidates):
+        parsed_candidate = urlparse(candidate)
+        headers = {
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+            "Accept-Language": "bn-BD,bn;q=0.9,en-US;q=0.8,en;q=0.7",
+            "Referer": f"{parsed_candidate.scheme}://{parsed_candidate.netloc}/",
+            "Cache-Control": "no-cache",
+        }
+        try:
+            return get_response(candidate, headers)
+        except requests.RequestException as exc:
+            last_error = exc
+            if getattr(exc.response, "status_code", None) != 403:
+                continue
+    if last_error:
+        raise last_error
+    raise requests.RequestException(f"Could not fetch official page: {url}")
 
 
 def image_url_from_row(row, page_url):
