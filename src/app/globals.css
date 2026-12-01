@@ -420,3 +420,46 @@ main.mx-auto.max-w-7xl .office-card > div:last-child { display:flex; justify-con
 .district-selected-office a { color:var(--acc); font-size:13px; font-weight:600; text-decoration:none; }
 .district-selected-office a:hover { text-decoration:underline; }
 @media(max-width:420px) { .district-explorer { padding:14px; } .district-selected-office { align-items:flex-start; flex-direction:column; } }
+
+
+/* Keep mobile number and WhatsApp action on one vertically centered line */
+.directory-mobile-value {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+  gap:8px;
+  min-width:0;
+  vertical-align:middle;
+}
+.directory-mobile-value .directory-detail-phone-entry {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-wrap:nowrap;
+  gap:7px;
+  margin:0 8px 2px 0;
+  white-space:nowrap;
+  vertical-align:middle;
+}
+.directory-mobile-value .directory-detail-phone-entry > a:first-child {
+  display:inline-flex;
+  align-items:center;
+  line-height:30px;
+  white-space:nowrap;
+}
+.directory-mobile-value .directory-detail-phone-entry .directory-whatsapp {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;
+  height:30px;
+  flex:none;
+  margin:0;
+  vertical-align:middle;
+}
+.directory-mobile-value .directory-detail-phone-entry .directory-whatsapp svg {
+  display:block;
+  width:20px;
+  height:20px;
+}
