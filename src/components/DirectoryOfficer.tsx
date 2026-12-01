@@ -24,11 +24,17 @@ export default function DirectoryOfficer({ p, officeName, officeHref, showMobile
   };
   const mobileEntries = parsePhoneEntries(p.mobile);
   const tel = (s: string) => "tel:" + normDigits(s).replace(/[^\d+]/g, "");
-  const designationBcs = (p.designation || "").match(/(?:বিসিএস|BCS|ক্যাডার)\s*(?:ব্যাচ\s*)?[-–—:：]?\s*([০-৯\d]{1,3}\s*(?:তম|th)?)/i)?.[1] || "";
-  const bcsValue = p.bcs && p.bcs !== "০" && p.bcs !== "0" && p.bcs !== "-" ? p.bcs : designationBcs;
+  // Show these fields only when an actual database value exists.
+  // Do not infer a BCS batch from designation text.
+  const validDirectoryValue = (value?: string | null) => {
+    const cleaned = (value || "").trim();
+    return cleaned && !["-", "—", "০", "0", "নেই", "প্রযোজ্য নয়"].includes(cleaned) ? cleaned : "";
+  };
+  const cadreIdValue = validDirectoryValue(p.cadreId);
+  const bcsValue = validDirectoryValue(p.bcs);
   const mobileValue = mobileEntries.length ? mobileEntries.map(entry => entry.display).join(", ") : (p.mobile || "");
   const allRows: [string, string, (string | undefined)?][] = [
-    ...(p.cadreId ? [["পরিচিতি নং", p.cadreId] as [string, string]] : []),
+    ...(cadreIdValue ? [["পরিচিতি নং", cadreIdValue] as [string, string]] : []),
     ["মোবাইল", mobileValue, undefined],
     ["ফোন", p.phone || "", p.phone ? tel(p.phone) : undefined],
     ["ইমেইল", p.email || "", p.email ? "mailto:" + p.email : undefined],
