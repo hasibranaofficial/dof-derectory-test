@@ -23,9 +23,45 @@ REPORT = ROOT / "data" / "last-refresh.json"
 PHOTO_MAP = ROOT / "data" / "photo-map.json"
 SUPABASE_URL = "https://hlgtsigojqmpyqrrypye.supabase.co"
 PHOTO_DIR = ROOT / "public" / "photos"
-UA = "DFD-Directory-Monitor/1.0 (+https://github.com/hasibranaofficial/dof-derectory-test)"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 TIMEOUT = 12
 MAX_STAFF_LINKS = 40
+
+
+def browser_headers(url):
+    parsed = urlparse(url)
+    return {
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language": "bn-BD,bn;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Referer": f"{parsed.scheme}://{parsed.netloc}/",
+        "Cache-Control": "no-cache",
+    }
+
+def get_html(url):
+    parsed = urlparse(url)
+    candidates = [url]
+    if parsed.scheme == "http":
+        candidates.append(url.replace("http://", "https://", 1))
+    if not url.endswith("/"):
+        candidates.extend([candidate + "/" for candidate in list(candidates)])
+    last_response = None
+    last_error = None
+    for candidate in dict.fromkeys(candidates):
+        try:
+            response = requests.get(candidate, headers=browser_headers(candidate), timeout=TIMEOUT)
+            last_response = response
+            if response.status_code == 403:
+                continue
+            response.raise_for_status()
+            return response
+        except requests.RequestException as exc:
+            last_error = exc
+    if last_response is not None:
+        last_response.raise_for_status()
+    if last_error:
+        raise last_error
+    raise requests.RequestException(f"Could not fetch official page: {url}")
 
 def clean(v):
     return re.sub(r"\s+", " ", str(v or "")).strip()
@@ -329,7 +365,7 @@ def fetch_office(item):
     if not url.startswith(("http://", "https://")):
         return item["slug"], [], "missing_official_url", 0
     try:
-        response = requests.get(url, headers={"User-Agent": UA, "Accept": "text/html"}, timeout=TIMEOUT)
+        response = get_html(url)
         response.raise_for_status()
         if "html" not in response.headers.get("content-type", "").lower() and not response.text.lstrip().startswith("<"):
             return item["slug"], [], "not_html", response.status_code
@@ -342,7 +378,7 @@ def fetch_office(item):
         all_people = []
         for page in pages[:MAX_STAFF_LINKS + 1]:
             try:
-                r = requests.get(page, headers={"User-Agent": UA, "Accept": "text/html"}, timeout=TIMEOUT)
+                r = get_html(page)
                 r.raise_for_status()
                 all_people.extend(extract_people(r.text, r.url))
             except Exception:
