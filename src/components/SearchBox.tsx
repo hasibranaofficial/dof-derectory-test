@@ -3,12 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { getAllOffices, getAllOfficers } from "@/lib/data";
-import { officerSearchRank } from "@/lib/search-utils";
+import { getAllOffices, getAllOfficers, getAllEmployees } from "@/lib/data";
+import { officeSearchRank, officerSearchRank } from "@/lib/search-utils";
 
 const offices = getAllOffices();
 const officeById = new Map(offices.map(office => [office.id, office] as const));
-const allOfficers = getAllOfficers();
+const allPeople = [...getAllOfficers(), ...getAllEmployees()];
 
 export function SearchBox() {
   const router = useRouter();
@@ -16,21 +16,26 @@ export function SearchBox() {
   const [active, setActive] = useState(false);
   const [suggestionQuery, setSuggestionQuery] = useState("");
 
-  // Keep keystrokes responsive; run the full-directory matcher only after typing pauses.
   useEffect(() => {
     const timer = window.setTimeout(() => setSuggestionQuery(query), 180);
     return () => window.clearTimeout(timer);
   }, [query]);
 
   const suggestions = useMemo(() => {
-    if (Array.from(suggestionQuery.trim()).length < 2) return [];
-    return allOfficers.flatMap(person => {
+    if (Array.from(suggestionQuery.trim()).length < 2) return { offices: [], people: [] };
+    const officeHits = offices.map(office => ({ office, rank: officeSearchRank(suggestionQuery, office) }))
+      .filter(item => item.rank >= 0)
+      .sort((a, b) => a.rank - b.rank || a.office.sort - b.office.sort)
+      .slice(0, 5);
+    const officeIds = new Set(officeHits.map(item => item.office.id));
+    const people = allPeople.flatMap(person => {
       const office = officeById.get(person.officeId);
       if (!office) return [];
       const rank = officerSearchRank(suggestionQuery, person, office);
       return rank < 0 ? [] : [{ person, office, rank }];
-    }).sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn"))
-      .slice(0, 12);
+    }).sort((a, b) => (officeIds.has(a.office.id) ? 1 : 0) - (officeIds.has(b.office.id) ? 1 : 0) ||
+      a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn")).slice(0, 7);
+    return { offices: officeHits, people };
   }, [suggestionQuery]);
 
   function submitSearch(e: React.FormEvent<HTMLFormElement>) {
@@ -41,6 +46,7 @@ export function SearchBox() {
     router.push("/search?q=" + encodeURIComponent(value));
   }
 
+  const hasSuggestions = suggestions.offices.length + suggestions.people.length > 0;
   return (
     <div className="relative" role="search">
       <form className="search-form" onSubmit={submitSearch}>
@@ -56,18 +62,28 @@ export function SearchBox() {
       </form>
       {active && Array.from(query.trim()).length >= 2 && (
         <div className="search-results absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-xl border shadow-xl">
-          {suggestions.length ? suggestions.map(({ person, office }) => (
-            <Link key={person.id} href={"/office/" + office.slug} onClick={() => setActive(false)}
-              className="search-suggestion flex items-center gap-3 border-b px-4 py-3 last:border-0">
-              {person.photo ? <img className="search-suggestion-avatar" src={person.photo} alt="" loading="lazy" /> :
-                <span className="search-suggestion-avatar search-suggestion-avatar-fallback">{(person.name || "?").charAt(0)}</span>}
-              <span className="min-w-0">
-                <span className="search-suggestion-name block font-semibold">{person.name || "নাম প্রদর্শিত নয়"}</span>
-                {person.designation && <span className="search-suggestion-designation block text-sm">{person.designation}</span>}
-                <span className="search-suggestion-office block text-xs">{office.name}</span>
-              </span>
-            </Link>
-          )) : <p className="px-4 py-3 text-sm">কোনো মিল পাওয়া যায়নি।</p>}
+          {hasSuggestions ? <>
+            {suggestions.offices.length > 0 && <div className="search-suggestion-group">
+              <p className="search-suggestion-heading">🏢 দপ্তর</p>
+              {suggestions.offices.map(({ office }) => <Link key={office.id} href={"/office/" + office.slug} onClick={() => setActive(false)}
+                className="search-suggestion search-suggestion-office flex items-center gap-3 border-b px-4 py-3 last:border-0">
+                <span className="search-suggestion-office-icon">🏢</span>
+                <span className="min-w-0"><span className="search-suggestion-name block">{office.name}</span>
+                  <span className="search-suggestion-office block text-xs">{[office.upazila, office.district, office.division, office.kind].filter(Boolean).join(" · ")}</span></span>
+              </Link>)}
+            </div>}
+            {suggestions.people.length > 0 && <div className="search-suggestion-group">
+              <p className="search-suggestion-heading">👤 কর্মকর্তা ও কর্মচারী</p>
+              {suggestions.people.map(({ person, office }) => <Link key={person.id} href={"/office/" + office.slug} onClick={() => setActive(false)}
+                className="search-suggestion flex items-center gap-3 border-b px-4 py-3 last:border-0">
+                {person.photo ? <img className="search-suggestion-avatar" src={person.photo} alt="" loading="lazy" /> :
+                  <span className="search-suggestion-avatar search-suggestion-avatar-fallback">{(person.name || "?").charAt(0)}</span>}
+                <span className="min-w-0"><span className="search-suggestion-name block">{person.name || "নাম প্রদর্শিত নয়"}</span>
+                  {person.designation && <span className="search-suggestion-designation block text-sm">{person.designation}</span>}
+                  <span className="search-suggestion-office block text-xs">{office.name}</span></span>
+              </Link>)}
+            </div>}
+          </> : <p className="px-4 py-3 text-sm">কোনো মিল পাওয়া যায়নি।</p>}
         </div>
       )}
     </div>
