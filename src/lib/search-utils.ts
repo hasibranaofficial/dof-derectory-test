@@ -19,20 +19,41 @@ function fieldMatches(query: string, field?: string | null): boolean {
     .some(variant => candidateTokens.some(candidate => tokenMatches(variant, candidate))));
 }
 
+const OFFICE_GENERIC = new Set(["মৎস্য", "দপ্তর", "কার্যালয়", "কার্যালয়ে", "অফিস", "এর", "the", "of", "office", "fisheries", "fishery", "department"]);
+
+function queryTokensMatchAcross(query: string, fields: (string | null | undefined)[]): boolean {
+  const queryTokens = tokenize(query);
+  const candidates = fields.flatMap(field => tokenize(field || ""));
+  if (!queryTokens.length || !candidates.length) return false;
+  return queryTokens.every(token => [token, ...(EN_BN[token] ?? [])]
+    .some(variant => candidates.some(candidate => tokenMatches(variant, candidate))));
+}
+
+export function officeSearchRank(query: string, office: SearchableOffice): number {
+  const q = normalizeText(normDigits(query)).trim();
+  if (!q) return -1;
+  const tokens = tokenize(q);
+  const meaningful = tokens.filter(t => !OFFICE_GENERIC.has(t));
+  if (!queryTokensMatchAcross(q, [office.name, office.nameEn, office.district, office.upazila, office.division])) return -1;
+  const nameMatch = fieldMatches(q, office.name) || fieldMatches(q, office.nameEn);
+  const locationMatch = meaningful.length > 0 && queryTokensMatchAcross(meaningful.join(" "), [office.name, office.nameEn, office.district, office.upazila, office.division]);
+  return (nameMatch ? 0 : 2) - (locationMatch ? 1 : 0);
+}
+
 export function officerSearchRank(query: string, person: SearchableOfficer, office: SearchableOffice): number {
   const q = normalizeText(normDigits(query)).trim();
   if (!q) return -1;
-  const digits = q.replace(/\D/g, "");
+  const digits = q.replace(/\\D/g, "");
   if (digits.length >= 4) {
-    const phoneDigits = normDigits([person.mobile, person.phone].filter(Boolean).join(" ")).replace(/\D/g, "");
+    const phoneDigits = normDigits([person.mobile, person.phone].filter(Boolean).join(" ")).replace(/\\D/g, "");
     if (phoneDigits.includes(digits)) return 0;
   }
-  if (fieldMatches(q, person.name)) return 0;
-  if (fieldMatches(q, person.designation)) return 1;
-  if (fieldMatches(q, office.name) || fieldMatches(q, office.nameEn) ||
-      fieldMatches(q, office.district) || fieldMatches(q, office.upazila) || fieldMatches(q, office.division)) return 2;
-  if (fieldMatches(q, person.branch)) return 3;
-  return -1;
+  if (!queryTokensMatchAcross(q, [person.name, person.designation, person.branch, office.name, office.nameEn, office.district, office.upazila, office.division])) return -1;
+  const name = fieldMatches(q, person.name);
+  const designation = fieldMatches(q, person.designation);
+  const officeMatch = fieldMatches(q, office.name) || fieldMatches(q, office.nameEn) ||
+    fieldMatches(q, office.district) || fieldMatches(q, office.upazila) || fieldMatches(q, office.division);
+  return name ? 0 : designation ? 1 : officeMatch ? 2 : 3;
 }
 
 export type PhoneEntry = { display: string; number: string; label: string };
