@@ -1,7 +1,7 @@
 import { normalizeText, normDigits, skeleton, tokenize, EN_BN } from "@/lib/translit";
 
 type SearchableOfficer = { name?: string | null; designation?: string | null; branch?: string | null; mobile?: string | null; phone?: string | null };
-type SearchableOffice = { name?: string | null; nameEn?: string | null; district?: string | null; upazila?: string | null; division?: string | null };
+type SearchableOffice = { name?: string | null; nameEn?: string | null; district?: string | null; upazila?: string | null; division?: string | null; category?: string | null; kind?: string | null };
 
 function tokenMatches(queryToken: string, candidateToken: string): boolean {
   const q = normalizeText(queryToken), c = normalizeText(candidateToken);
@@ -37,7 +37,12 @@ export function officeSearchRank(query: string, office: SearchableOffice): numbe
   if (!queryTokensMatchAcross(q, [office.name, office.nameEn, office.district, office.upazila, office.division])) return -1;
   const nameMatch = fieldMatches(q, office.name) || fieldMatches(q, office.nameEn);
   const locationMatch = meaningful.length > 0 && queryTokensMatchAcross(meaningful.join(" "), [office.name, office.nameEn, office.district, office.upazila, office.division]);
-  return (nameMatch ? 0 : 2) - (locationMatch ? 1 : 0);
+  // When a district name is searched, show its district fisheries office first,
+  // then upazila offices, then farms/institutes and other offices.
+  const locationTier = office.category === "districts"
+    ? office.kind === "district" ? 0 : office.kind === "upazila" ? 1 : 2
+    : 3;
+  return locationTier * 10 + (nameMatch ? 0 : 2) - (locationMatch ? 1 : 0);
 }
 
 export function officerSearchRank(query: string, person: SearchableOfficer, office: SearchableOffice): number {
