@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getAllOffices, getAllOfficers, getAllEmployees } from "@/lib/data";
 import { officeSearchRank, officerSearchRank } from "@/lib/search-utils";
+import { normDigits } from "@/lib/translit";
 
 const offices = getAllOffices();
 const officeById = new Map(offices.map(office => [office.id, office] as const));
@@ -21,8 +22,13 @@ export function SearchBox() {
     return () => window.clearTimeout(timer);
   }, [query]);
 
+  const normalizedSuggestion = normDigits(suggestionQuery.trim());
+  const hasThreeDigits = /\\d{3}/.test(normalizedSuggestion);
+  const hasThreeLetters = Array.from(normalizedSuggestion.replace(/[\\s\\d]/g, "")).length >= 3;
+  const canSuggestPeople = hasThreeDigits || hasThreeLetters;
+
   const suggestions = useMemo(() => {
-    if (Array.from(suggestionQuery.trim()).length < 2) return { offices: [], people: [] };
+    if (!canSuggestPeople) return { offices: [], people: [] };
     const officeHits = offices.map(office => ({ office, rank: officeSearchRank(suggestionQuery, office) }))
       .filter(item => item.rank >= 0)
       .sort((a, b) => a.rank - b.rank || a.office.sort - b.office.sort)
@@ -34,7 +40,7 @@ export function SearchBox() {
       return rank < 0 ? [] : [{ person, office, rank }];
     }).sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn")).slice(0, 7);
     return { offices: officeHits, people };
-  }, [suggestionQuery]);
+  }, [suggestionQuery, canSuggestPeople]);
 
   function submitSearch(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -52,13 +58,13 @@ export function SearchBox() {
         <input name="q" value={query} onChange={e => { setQuery(e.target.value); setActive(true); }}
           onFocus={() => setActive(true)} onKeyDown={e => { if (e.key === "Escape") setActive(false); }}
           placeholder="নাম, পদবি বা দপ্তরের নাম দিয়ে খুঁজুন" aria-label="খুঁজুন" autoComplete="off"
-          aria-expanded={active && query.trim().length >= 2} />
+          aria-expanded={active && canSuggestPeople} />
         {query && <button type="button" className="search-clear" aria-label="মুছুন" onClick={() => { setQuery(""); setActive(false); }}>×</button>}
         <button type="submit" className="search-submit" aria-label="সার্চ করুন" title="সার্চ করুন">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         </button>
       </form>
-      {active && Array.from(query.trim()).length >= 2 && (
+      {active && canSuggestPeople && (
         <div className="search-results absolute left-0 right-0 top-full z-50 mt-1 max-h-96 overflow-y-auto rounded-xl border shadow-xl">
           {hasSuggestions ? <>
             {suggestions.offices.length > 0 && <div className="search-suggestion-group">
