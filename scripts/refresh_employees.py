@@ -239,7 +239,7 @@ def save_photo(url):
         else:
             return ""
         PHOTO_DIR.mkdir(parents=True, exist_ok=True)
-        name = hashlib.sha256(url.encode()).hexdigest()[:24] + ext
+        name = hashlib.sha256(content).hexdigest()[:24] + ext
         target = PHOTO_DIR / name
         if not target.exists():
             target.write_bytes(content)
@@ -311,15 +311,22 @@ def main():
                         if norm(entry.get("designation")) == norm(person.get("designation"))), None)
             if old is None and len(matches) == 1:
                 old = matches[0]
+            # If the employee's name changed at source, match by a unique
+            # designation within this office rather than creating a duplicate.
+            if old is None:
+                designation_matches = [
+                    entry for entry in current
+                    if norm(entry.get("designation")) == norm(person.get("designation"))
+                ]
+                if len(designation_matches) == 1:
+                    old = designation_matches[0]
 
-            photo = old.get("photo", "") if old else ""
-            if photo and photo.startswith("/photos/") and not (ROOT / "public" / photo.lstrip("/")).is_file():
-                photo = ""
-            if not photo:
-                photo_url = person.get("_photo_url") or profile_photo(person.get("_profile_url", ""))
-                photo = save_photo(photo_url)
-                if photo:
-                    report["photos_saved"] += 1
+            # Prefer the current source portrait on every successful scan.
+            # Content hashing detects changed images even when their URL stays the same.
+            photo_url = person.get("_photo_url") or profile_photo(person.get("_profile_url", ""))
+            photo = save_photo(photo_url) if photo_url else (old.get("photo", "") if old else "")
+            if photo_url and photo:
+                report["photos_saved"] += 1
 
             clean_person = {k: v for k, v in person.items() if not k.startswith("_")}
             if photo:
@@ -332,7 +339,7 @@ def main():
                 added_here += 1
                 changed = True
             else:
-                for field in ("designation", "email", "mobile", "phone", "photo"):
+                for field in ("name", "designation", "email", "mobile", "phone", "photo"):
                     value = clean_person.get(field)
                     if value and old.get(field) != value:
                         old[field] = value
