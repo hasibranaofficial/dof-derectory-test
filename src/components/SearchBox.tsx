@@ -24,7 +24,7 @@ export function SearchBox() {
 
   const normalizedSuggestion = normDigits(suggestionQuery.trim());
   const hasThreeDigits = /[0-9]{3}/.test(normalizedSuggestion);
-  const hasThreeLetters = Array.from(normalizedSuggestion).filter(char => char.trim() && !/[0-9]/.test(char)).length >= 3;
+  const hasThreeLetters = Array.from(normalizedSuggestion).filter(char => /[\\p{L}\\p{M}]/u.test(char)).length >= 3;
   const canSuggestPeople = hasThreeDigits || hasThreeLetters;
 
   const suggestions = useMemo(() => {
