@@ -113,3 +113,4 @@ export async function getDistrictOffice(district: string) {
 }
 export function getAllOffices() { return offices; }
 export function getAllOfficers() { return officers; }
+export function getAllEmployees() { return employees; }
