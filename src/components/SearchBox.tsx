@@ -33,8 +33,7 @@ export function SearchBox() {
       if (!office) return [];
       const rank = officerSearchRank(suggestionQuery, person, office);
       return rank < 0 ? [] : [{ person, office, rank }];
-    }).sort((a, b) => (officeIds.has(a.office.id) ? 1 : 0) - (officeIds.has(b.office.id) ? 1 : 0) ||
-      a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn")).slice(0, 7);
+    }).sort((a, b) => a.rank - b.rank || a.person.name.localeCompare(b.person.name, "bn")).slice(0, 7);
     return { offices: officeHits, people };
   }, [suggestionQuery]);
 
