@@ -23,8 +23,8 @@ export function SearchBox() {
   }, [query]);
 
   const normalizedSuggestion = normDigits(suggestionQuery.trim());
-  const hasThreeDigits = /\\d{3}/.test(normalizedSuggestion);
-  const hasThreeLetters = Array.from(normalizedSuggestion.replace(/[\\s\\d]/g, "")).length >= 3;
+  const hasThreeDigits = /[0-9]{3}/.test(normalizedSuggestion);
+  const hasThreeLetters = Array.from(normalizedSuggestion).filter(char => char.trim() && !/[0-9]/.test(char)).length >= 3;
   const canSuggestPeople = hasThreeDigits || hasThreeLetters;
 
   const suggestions = useMemo(() => {
