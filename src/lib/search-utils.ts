@@ -43,9 +43,9 @@ export function officeSearchRank(query: string, office: SearchableOffice): numbe
 export function officerSearchRank(query: string, person: SearchableOfficer, office: SearchableOffice): number {
   const q = normalizeText(normDigits(query)).trim();
   if (!q) return -1;
-  const digits = q.replace(/\\D/g, "");
+  const digits = q.replace(/\D/g, "");
   if (digits.length >= 4) {
-    const phoneDigits = normDigits([person.mobile, person.phone].filter(Boolean).join(" ")).replace(/\\D/g, "");
+    const phoneDigits = normDigits([person.mobile, person.phone].filter(Boolean).join(" ")).replace(/\D/g, "");
     if (phoneDigits.includes(digits)) return 0;
   }
   if (!queryTokensMatchAcross(q, [person.name, person.designation, person.branch, office.name, office.nameEn, office.district, office.upazila, office.division])) return -1;
