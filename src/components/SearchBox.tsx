@@ -27,7 +27,6 @@ export function SearchBox() {
       .filter(item => item.rank >= 0)
       .sort((a, b) => a.rank - b.rank || a.office.sort - b.office.sort)
       .slice(0, 5);
-    const officeIds = new Set(officeHits.map(item => item.office.id));
     const people = allPeople.flatMap(person => {
       const office = officeById.get(person.officeId);
       if (!office) return [];
